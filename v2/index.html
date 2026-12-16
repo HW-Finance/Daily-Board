@@ -101,13 +101,10 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
 .note p, .k-ai .pts p { margin: 0; max-width: none; }
 .note p + p { margin-top: 6px; }
 .keys .ai { margin-top: 6px; }
-.keys .report { display: flex; flex-direction: column; gap: 10px; padding: 12px 0 8px; min-width: 0; font-size: 15px; }
-.keys .report p { margin: 0; }
-.keys .report .ai { margin-top: 0; }
-.story > p, .keys .report > p, .ai .note { line-height: 1.83; overflow-wrap: anywhere; }
+.story > p, .ai .note { line-height: 1.83; overflow-wrap: anywhere; }
 .ai .note p + p { margin-top: 10px; }
 .keys li { min-width: 0; }
-.keys .report .tbl { min-width: 0; }
+.keys .ai .note { font-size: 15px; }
 .k-ai .pts { padding: 12px 14px; background: var(--note-bg); border-radius: 0 6px 6px 6px; color: var(--note-ink); font-size: 14px; line-height: 1.8; }
 .k-ai .pts p { padding: 0; background: none; border-radius: 0; }
 .k-ai .pts p + p { margin-top: 6px; }
@@ -543,7 +540,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
 <main id="view-news" class="wrap news">
   <header class="top">
     <div>
-      <p class="eyebrow">财经规划部 · 每日 07:00 截稿（北京时间）</p>
+      <p class="eyebrow">每日 07:00 截稿（北京时间）</p>
       <h1 id="title">每日科技简报</h1>
       <div class="stamp" id="stamp"></div>
     </div>
@@ -564,7 +561,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
   <div class="board-grid" id="board" hidden>
     <aside class="rail">
       <nav id="nav" aria-label="板块"></nav>
-      <label class="toggle"><input type="checkbox" id="onlynotes"> 只看带财规Agent点评的</label>
+      <label class="toggle"><input type="checkbox" id="onlynotes"> 只看有AI点评的新闻</label>
     </aside>
     <div class="content">
       <div id="sectors" class="content"></div>
@@ -587,7 +584,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
   <div id="ck-body"></div>
   <button type="button" class="ck-float" id="ck-float" hidden>← 返回经营看板</button>
   <dialog id="fs" aria-labelledby="fs-title"><div class="fs-head"><div><h3 id="fs-title"></h3><div class="fs-sub" id="fs-sub"></div></div><button type="button" class="fs-close" id="fs-close">关闭</button></div><div class="fs-tabs" id="fs-tabs" role="tablist"></div><div class="fs-body" id="fs-body"></div></dialog>
-  <p class="k-foot" id="ck-foot">数据均来自公开报道和机构发布，每条注明来源和发布日期；以“推断：”开头的句子是基于公开信息的分析，并标注置信度；“财规Agent点评”由 AI 基于公开信息生成，仅供参考。</p>
+  <p class="k-foot" id="ck-foot">数据均来自公开报道和机构发布，每条注明来源和发布日期；以“推断：”开头的句子是基于公开信息的分析，并标注置信度；AI点评仅供参考。</p>
 </main>
 
 <script>
@@ -644,7 +641,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
       arr(it.table.rows).forEach(function (r) { var tr = el("tr"); arr(r).forEach(function (c) { tr.appendChild(el("td", null, c == null ? "" : String(c))); }); tbd.appendChild(tr); });
       tb.appendChild(tbd); w.appendChild(tb); st.appendChild(w);
     }
-    if (it.comment) { var d = el("div", "ai"); d.appendChild(el("span", "ai-label", "财规Agent点评")); d.appendChild(fillPoints(el("div", "note"), it.comment)); st.appendChild(d); }
+    if (it.comment) { var d = el("div", "ai"); d.appendChild(el("span", "ai-label", "AI点评")); d.appendChild(fillPoints(el("div", "note"), it.comment)); st.appendChild(d); }
     var srcs = arr(it.sources).filter(function (x) { return x && safeUrl(x.url); });
     if (srcs.length) { var row = el("div", "src"); row.appendChild(el("span", null, "来源")); srcs.forEach(function (x) { row.appendChild(link(x.name, x.url)); }); st.appendChild(row); }
   }
@@ -669,10 +666,8 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
       li.appendChild(el("span", null, text));
       if (it && it.comment) {
         var d = el("details", "ai");
-        d.appendChild(el("summary", null, "新闻详情与财规Agent点评"));
-        var report = el("div", "report");
-        appendReport(report, it);
-        d.appendChild(report);
+        d.appendChild(el("summary", null, "AI点评"));
+        d.appendChild(fillPoints(el("div", "note"), it.comment));
         li.appendChild(d);
       }
       return li;
@@ -1171,7 +1166,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
     raw.appendChild(el("br")); raw.appendChild(el("span", "base-note", s.context || ""));
     c.appendChild(raw);
     if (t && t.suggest && !arr(t.hyps).length) c.appendChild(el("p", "st-sug", t.suggest));
-    if (s.ai) { var d = el("details", "k-ai"); d.appendChild(el("summary", null, "财规Agent点评")); d.appendChild(fillPoints(el("div", "pts"), s.ai)); c.appendChild(d); }
+    if (s.ai) { var d = el("details", "k-ai"); d.appendChild(el("summary", null, "AI点评")); d.appendChild(fillPoints(el("div", "pts"), s.ai)); c.appendChild(d); }
     var sr = el("div", "k-src"); sr.appendChild(document.createTextNode("来源 ")); sr.appendChild(link(s.source && s.source.name, s.source && s.source.url)); c.appendChild(sr);
     return c;
   }
