@@ -1,6 +1,6 @@
 {
  "asOf": "2026-10-31",
- "updatedAt": "2026-10-31 12:00",
+ "updatedAt": "2026-12-16 14:30",
  "card": {
   "name": "AI 芯片自研追踪",
   "judgment": "国产第二梯队单家份额不超7%，自研ASIC开始外售",
@@ -24,6 +24,28 @@
  },
  "summary": {
   "changes": [
+   {
+    "text": "12月15日，海光信息发布深算四号，已向部分客户和合作伙伴送样。面向长文本和视频生成等推理场景的国产 LPDDR 版本计划于2027年推出。",
+    "grade": "B",
+    "srcs": [
+     {
+      "name": "科创板日报（电子工程专辑转载）",
+      "url": "https://www.eet-china.com/mp/a546822.html",
+      "date": "2026-12-15"
+     }
+    ]
+   },
+   {
+    "text": "据路透社12月15日报道，英伟达暂停向中国客户交付 L20、RTX PRO 5000 和 6000D，并取消 RTX PRO 5500 原定于12月的小批量交付。后续订单是否受影响尚未明确。",
+    "grade": "B",
+    "srcs": [
+     {
+      "name": "路透社",
+      "url": "https://www.reuters.com/world/china/nvidia-halts-china-shipments-ai-chips-that-comply-with-us-export-rules-sources-2026-12-15/",
+      "date": "2026-12-15"
+     }
+    ]
+   },
    {
     "text": "IDC：2026年上半年中国数据中心AI加速器出货200.8万颗，英伟达67.8万颗（同比-44%，份额34%），华为57.2万颗（28%），平头哥7%、寒武纪5%、昆仑芯4%、海光3%。",
     "grade": "B",

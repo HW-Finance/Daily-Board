@@ -730,7 +730,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
     if (b.note) c.appendChild(el("p", "nt", b.note));
     var cap = el("div", "cap"); cap.appendChild(el("span", null, "来源"));
     if (b.source) cap.appendChild(link(b.source.name, b.source.url));
-    if (b.asOf) { cap.appendChild(el("span", "mono", "发布 " + b.asOf)); if (older(b.asOf)) cap.appendChild(el("span", "s-tag old", "较旧")); }
+    if (b.asOf) { cap.appendChild(el("span", "mono", "发布 " + b.asOf)); if (zone !== "chips" && older(b.asOf)) cap.appendChild(el("span", "s-tag old", "较旧")); }
     c.appendChild(cap);
   }
   function colChart(b) {
@@ -825,7 +825,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
     var w = el("span", "s-item"); w.appendChild(link(x.name, x.url));
     if (x.date) w.appendChild(el("span", "mono s-date", x.date));
     if (x.repost) w.appendChild(el("span", "s-tag", "转载"));
-    if (x.stale || older(x.date)) w.appendChild(el("span", "s-tag old", "较旧"));
+    if (zone !== "chips" && (x.stale || older(x.date))) w.appendChild(el("span", "s-tag old", "较旧"));
     return w;
   }
   function srcRow(list, label) {
@@ -1354,17 +1354,26 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
     if (!cs.length) return el("p", "base-note", "公开数据暂不足以画出可靠的趋势图。");
     var g = el("div", "m-body"); cs.forEach(function (c) { g.appendChild(block(c)); }); return g;
   }
+  function chipUpdateLabel() {
+    var date = CH.asOf;
+    arr(CH.summary.changes).forEach(function (event) {
+      arr(event.srcs || (event.src ? [event.src] : [])).forEach(function (source) {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(source.date) && source.date > date) date = source.date;
+      });
+    });
+    return date.slice(5).replace("-", ".") + " 更新";
+  }
   function chipsCard() {
     var c = CH.card, b = el("button", "tile t-card"); b.type = "button";
     var top = el("div", "tile-top"); top.appendChild(el("span", "tile-name", c.name)); b.appendChild(top);
     b.appendChild(el("p", "t-judg", "覆盖 " + arr(CH.vendors).length + " 家厂商的出货、业绩与产品路线"));
-    var ft = el("div", "tile-foot"); ft.appendChild(asOfTag(CH.asOf)); b.appendChild(ft);
+    var ft = el("div", "tile-foot"); ft.appendChild(el("span", "asof mono", chipUpdateLabel())); b.appendChild(ft);
     b.addEventListener("click", function () { go("chips"); });
     return b;
   }
   function renderChips(body) {
     var td = el("div", "td"), S = CH.summary, hd = el("div", "td-head"), l1 = el("div", "td-line");
-    l1.appendChild(asOfTag(CH.asOf)); l1.appendChild(el("span", "chip", "覆盖 " + arr(CH.vendors).length + " 家")); l1.appendChild(el("span", "chip", "仅公开信息")); hd.appendChild(l1);
+    l1.appendChild(el("span", "chip", "覆盖 " + arr(CH.vendors).length + " 家")); l1.appendChild(el("span", "chip", "仅公开信息")); hd.appendChild(l1);
     hd.appendChild(el("p", "td-judg", CH.card.judgment || ""));
     hd.appendChild(el("p", "td-note", "可信度：A 已证实（公告/财报/招股书/官方发布）· B 权威报道（主流媒体/研究机构）· C 传闻（仅放备注，不进对比矩阵主数值）。算力数字均为厂商宣称或另注明，跨精度不可比。"));
     td.appendChild(hd);
@@ -1409,7 +1418,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
     var needD = z !== "home" && z !== "theme" && z !== "chips";
     if ((needD && !D) || (z === "chips" && !CH) || (z === "theme" && !TH) || (z === "home" && !TH && !D)) { $("ck-sub").textContent = "正在读取数据…（如长时间没有内容，请刷新页面）"; return; }
     $("ck-title").textContent = z === "home" ? "经营看板" : z === "theme" ? ((TH.cards[sub] || {}).name || "主题") : z === "chips" ? "AI 芯片自研追踪" : ZONES[z] || "经营看板";
-    var st = []; if (z === "chips") st.push("AI 芯片追踪截至 " + CH.asOf); else if (TH) st.push("主题核查日期 " + TH.asOf); if (D && z !== "chips") st.push("每日数据更新于 " + (D.updatedAt || D.asOf) + " 北京时间");
+    var st = []; if (z === "chips") st.push(chipUpdateLabel()); else if (TH) st.push("主题核查日期 " + TH.asOf); if (D && z !== "chips") st.push("每日数据更新于 " + (D.updatedAt || D.asOf) + " 北京时间");
     $("ck-sub").textContent = st.join(" · ");
     if (z === "home") renderHome(body);
     else if (z === "theme") { var c = TH.cards[sub]; if (!c) { zone = "home"; renderHome(body); return; } if (sub === "fx") renderFx(body, c); else renderTheme(body, c); }
