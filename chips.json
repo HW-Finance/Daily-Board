@@ -1,9 +1,9 @@
 {
- "asOf": "2026-10-31",
- "updatedAt": "2026-12-16 14:30",
+ "asOf": "2026-12-16",
+ "updatedAt": "2026-12-17 07:13",
  "card": {
   "name": "AI 芯片自研追踪",
-  "judgment": "国产第二梯队单家份额不超7%，自研ASIC开始外售",
+  "judgment": "国产卡从送样到集群交付，进度分化",
   "keyNumbers": [
    {
     "label": "国内加速卡份额 昇腾",
@@ -11,9 +11,9 @@
     "compare": "英伟达34%；IDC 2026上半年"
    },
    {
-    "label": "谷歌TPU最新一代",
-    "value": "TPU 8t/8i",
-    "compare": "2026-04发布；2026Q2起外售TPU系统"
+    "label": "谷歌第八代TPU新增系统",
+    "value": "8tx、8i Max",
+    "compare": "11月9日发布，分别侧重保密推理、长上下文"
    },
    {
     "label": "寒武纪前三季营收",
@@ -25,18 +25,29 @@
  "summary": {
   "changes": [
    {
-    "text": "12月15日，海光信息发布深算四号，已向部分客户和合作伙伴送样。面向长文本和视频生成等推理场景的国产 LPDDR 版本计划于2027年推出。",
+    "text": "据路透社，SpaceX与博通拟合作开发AI芯片，生产时间未定。项目不计入特斯拉出货。",
     "grade": "B",
     "srcs": [
      {
-      "name": "科创板日报（电子工程专辑转载）",
-      "url": "https://www.eet-china.com/mp/a546822.html",
+      "name": "路透社",
+      "url": "https://www.reuters.com/business/media-telecom/spacex-developing-in-house-ai-chip-with-broadcom-sources-say-2026-12-16/",
+      "date": "2026-12-16"
+     }
+    ]
+   },
+   {
+    "text": "海光发布深算四号，288GB显存、带宽7.2TB/s，已向部分客户和伙伴送工程样片，尚不能据此确认批量出货。",
+    "grade": "B",
+    "srcs": [
+     {
+      "name": "科创板日报",
+      "url": "https://www.cls.cn/detail/2563090",
       "date": "2026-12-15"
      }
     ]
    },
    {
-    "text": "据路透社12月15日报道，英伟达暂停向中国客户交付 L20、RTX PRO 5000 和 6000D，并取消 RTX PRO 5500 原定于12月的小批量交付。后续订单是否受影响尚未明确。",
+    "text": "据路透社，英伟达暂停部分对华交付，涉及L20、RTX PRO 5000和6000D，取消5500原定12月小批量交付。未见全面禁售公告。",
     "grade": "B",
     "srcs": [
      {
@@ -47,134 +58,111 @@
     ]
    },
    {
-    "text": "IDC：2026年上半年中国数据中心AI加速器出货200.8万颗，英伟达67.8万颗（同比-44%，份额34%），华为57.2万颗（28%），平头哥7%、寒武纪5%、昆仑芯4%、海光3%。",
+    "text": "据每日经济新闻转述公告，摩尔线程MTT S5000在一个集群交付2万卡并全部上架点亮。尚无持续训练利用率。",
     "grade": "B",
     "srcs": [
      {
-      "name": "IDC（经199IT转引）",
-      "url": "http://www.199it.com/archives/1856636.html",
-      "date": "2026-10-13"
-     },
-     {
-      "name": "观察者网（引IDC）",
-      "url": "https://www.guancha.cn/CaiJing/2026_10_13_904182.shtml",
-      "date": "2026-10-13"
+      "name": "每日经济新闻",
+      "url": "https://m.nbd.com.cn/articles/2026-12-06/4671159.html",
+      "date": "2026-12-06"
      }
     ]
    },
    {
-    "text": "国产四家三季报：寒武纪前三季度营收95.26亿元（+106.8%）、海光149.55亿元（+57.6%）、摩尔线程32.89亿元（+319%）、沐曦28.24亿元（+128%）。",
-    "grade": "A",
-    "srcs": [
-     {
-      "name": "新浪科技 寒武纪披露2026三季报",
-      "url": "https://finance.sina.com.cn/tech/roll/2026-10-26/doc-iniwpmtz2393270.shtml",
-      "date": "2026-10-26"
-     },
-     {
-      "name": "新浪财经 海光信息前三季度营收",
-      "url": "https://finance.sina.cn/2026-10-20/detail-inivuvry0886785.d.html?vt=4",
-      "date": "2026-10-20"
-     },
-     {
-      "name": "澎湃新闻 摩尔线程三季度营收15.5亿元",
-      "url": "https://www.thepaper.cn/newsDetail_forward_34352944",
-      "date": "2026-10-29"
-     },
-     {
-      "name": "新浪科技 沐曦股份前三季同比扭亏",
-      "url": "https://finance.sina.com.cn/tech/roll/2026-10-30/doc-iniwziit4547018.shtml",
-      "date": "2026-10-30"
-     }
-    ]
-   },
-   {
-    "text": "燧原科技10月30日披露上市后首份季报：前三季度营收23.32亿元（+331.7%）、归母净亏损7.54亿元；2025年对腾讯销售占收入83.8%。",
-    "grade": "A",
-    "srcs": [
-     {
-      "name": "同花顺/上海证券报",
-      "url": "http://stock.10jqka.com.cn/20261030/c681314928.shtml",
-      "date": "2026-10-30"
-     },
-     {
-      "name": "腾讯新闻",
-      "url": "https://news.qq.com/rain/a/20260903A04IFT00",
-      "date": "2026-09-03"
-     }
-    ]
-   },
-   {
-    "text": "壁仞10月9日公告新一代BR20X点亮、进入流片后验证；10月8日拟配售1.3亿股新H股，净筹约40.2亿港元。",
-    "grade": "A",
-    "srcs": [
-     {
-      "name": "新浪科技",
-      "url": "https://finance.sina.com.cn/tech/roll/2026-10-09/doc-iniurmnf6837813.shtml",
-      "date": "2026-10-09"
-     },
-     {
-      "name": "智通财经/英为财情",
-      "url": "https://cn.investing.com/news/stock-market-news/article-3598704",
-      "date": "2026-10-08"
-     }
-    ]
-   },
-   {
-    "text": "Alphabet三季度：2026Q2起首次确认直接销售TPU系统的收入，管理层称2027年TPU系统收入将明显增加；库存133亿美元，部分为TPU系统备货。",
+    "text": "据路透社转述，OpenAI正洽谈在SB Energy数据中心部署约300MW的Jalapeño芯片。未确认签约、上电或具体卡数。",
     "grade": "B",
     "srcs": [
      {
-      "name": "Alphabet 2026Q3 10-Q",
-      "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000084/goog-20260930.htm",
-      "date": "2026-10-28"
-     },
+      "name": "路透社",
+      "url": "https://www.reuters.com/business/media-telecom/openai-talks-put-its-jalapeo-ai-chips-sb-energy-data-center-information-reports-2026-12-02/",
+      "date": "2026-12-02"
+     }
+    ]
+   },
+   {
+    "text": "AWS介绍采用Trainium3SR的Trn3SR系统，预计Trainium4 UltraServers于2027年下半年投产。",
+    "grade": "A",
+    "srcs": [
      {
-      "name": "Yahoo Finance Alphabet Q3电话会要点",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/alphabet-inc-goog-q3-2026-050953011.html",
-      "date": "2026-10-29"
+      "name": "AWS",
+      "url": "https://aws.amazon.com/jp/blogs/aws/aws-builds-for-more-ambitious-agents/",
+      "date": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "text": "阿里称真武M890超节点实例已规模商用，预计2027年一季度量产V900，二季度超节点规模商用。",
+    "grade": "A",
+    "srcs": [
+     {
+      "name": "阿里巴巴",
+      "url": "https://data.alibabagroup.com/ecms-files/1508695866/87d58f6a-5e0e-4114-a706-92716642156a/EN%20Sep%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf#page=4",
+      "date": "2026-11-19"
+     }
+    ]
+   },
+   {
+    "text": "微软公布Maia 300，称相对领先GPU系统每瓦Token产出有望提升逾40%。厂商预期，未核实同模型实测。",
+    "grade": "A",
+    "srcs": [
+     {
+      "name": "微软",
+      "url": "https://news.microsoft.com/events/wp-content/uploads/2026/11/Nadella_TRANSCRIPT_Ignite-Keynote_Nov-2026.pdf#page=10",
+      "date": "2026-11-17"
+     }
+    ]
+   },
+   {
+    "text": "英伟达季度营收1158亿美元，同比增长103%，数据中心1076亿美元，增长110%。下季指引未计中国数据中心计算收入。",
+    "grade": "A",
+    "srcs": [
+     {
+      "name": "英伟达",
+      "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx",
+      "date": "2026-11-17"
+     }
+    ]
+   },
+   {
+    "text": "谷歌发布面向保密推理的TPU 8tx及面向超长上下文的8i Max，未单列两款系统销量。",
+    "grade": "A",
+    "srcs": [
+     {
+      "name": "谷歌云",
+      "url": "https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max",
+      "date": "2026-11-09"
      }
     ]
    }
   ],
   "judgments": [
    {
-    "text": "推断：国内加速卡仍是昇腾一家领先，第二梯队各家份额都不超过昇腾的四分之一。",
-    "confidence": "中",
-    "basis": "IDC 2026上半年出货口径：华为28%，平头哥7%、寒武纪5%、昆仑芯4%、海光3%；仅一家机构一个半年度数据"
+    "text": "推断：短期竞争更取决于集群能否稳定运行。",
+    "basis": "海光开始送样，摩尔线程已交付并点亮单集群2万卡。两者均缺同负载的长期利用率。",
+    "confidence": "中"
    },
    {
-    "text": "推断：自研ASIC对通用GPU的替代已在云厂商内部落地，外售刚起步，规模仍远小于英伟达。",
-    "confidence": "中",
-    "basis": "谷歌2026Q2起确认外售TPU系统、Anthropic承诺最多100万颗TPU；AWS Trainium3已全面可用；英伟达数据中心收入单季约890亿美元（FY27 Q2）"
-   },
-   {
-    "text": "推断：国产GPU厂商收入高增主要靠少数大客户，同时仍亏损或依赖投资收益。",
-    "confidence": "中",
-    "basis": "燧原2025年83.8%收入来自腾讯，寒武纪2025年前五大客户占88.66%，壁仞2026上半年收入12.36亿元、亏损3.77亿元"
-   },
-   {
-    "text": "推断：国内外最新一代的代际差距暂不宜下结论，现有数字多为厂商宣称，精度和稠密/稀疏口径不一。",
-    "confidence": "低",
-    "basis": "例：曦云C600 FP8约1000 TFLOPS（口径未注明）、TPU 8t 12.6 PFLOPS FP4、Trainium3 2.52 PFLOPS FP8，不同精度不可比；取决于第三方实测（如MLPerf）是否覆盖国产卡"
+    "text": "推断：同一家云厂商可能长期混用自研芯片和通用GPU。",
+    "basis": "AWS同时公布自研系统及后续GPU部署计划，谷歌为不同场景推出两款TPU。",
+    "confidence": "中"
    }
   ],
-  "ai": "1. 国内加速卡的主要变量是英伟达合规卡的供给：英伟达上半年在华出货同比降44%、份额34%，2026年2月才获许可向特定客户出货少量H200，许可量放开多少对昇腾国内份额的影响，大于任何一家国产厂商。\n2. 国产第二梯队靠头部互联网客户放量：燧原对腾讯的销售占比2025年达83.8%、寒武纪前五大客户占88.66%，这些客户也是我司昇腾和华为云争取的对象，其采购节奏会直接分流昇腾订单。\n3. 谷歌已开始直接销售TPU系统，云厂商自研ASIC从自用走向外售，我司昇腾在海外争取AI训练客户时，对手除了英伟达，还会多出可租用的TPU和Trainium算力。",
+  "ai": "1. 我司昇腾评估客户转单空间，要先区分送样、上架和持续运行。只有适配完成且训练任务能稳定跑完，客户才有理由把下一批采购转给新平台。\n2. 云厂商更容易先把高频、相对固定的推理任务转到自研芯片。若通用卡留下的是低频、多变的任务，利用率可能下降，单位有效产出的成本反而会上升。",
   "signals": [
    {
-    "what": "AMD三季度业绩：Instinct收入与MI450/Helios出货节奏",
-    "when": "2026-11-03",
-    "why": "验证第二家GPU供应商能否按期把OpenAI、Anthropic大单转为出货"
+    "what": "真武V900量产与超节点商用",
+    "when": "2027年一、二季度（公司计划）",
+    "why": "核对芯片量产与云上可用的间隔。"
    },
    {
-    "what": "英伟达FY27三季度业绩：指引1080亿美元，且不含中国数据中心算力收入",
-    "when": "2026-11-18",
-    "why": "看H200对华出货是否进入收入，影响国内份额判断"
+    "what": "深算四号客户验证及采购量",
+    "when": "未官宣",
+    "why": "判断送样是否转成批量采购。"
    },
    {
-    "what": "阿里巴巴9月季度财报：平头哥外部客户占比与累计交付量更新",
-    "when": "2026-11-24",
-    "why": "此前披露累计交付47万片（截至2026年2月）、外部客户占比超六成，可检验增速"
+    "what": "Trainium4服务器投产",
+    "when": "2027年下半年（公司预计）",
+    "why": "核对可供时间和实例定价。"
    }
   ]
  },
@@ -276,10 +264,11 @@
   }
  ],
  "notes": [
-  "所有数值带来源、发布日期、等级和核实日期（2026-10-31）；财报数字来自媒体对公告的转载，未逐一回溯公告原文，建议人工核对后再用于对外材料。",
+  "本次补核2026年11月1日至12月17日07:00前的公开信息，按实际披露日期记录。新增核实日为12月17日，未更新项目保留旧日期。部分历史财报经媒体转引。",
   "C 级传闻只出现在厂商档案备注中，不进入对比矩阵。",
   "同一字段有冲突说法时并列展示（如昆仑芯百度持股57.67%与59.45%、燧原S60出货16万与7万、MI455X带宽23.3与19.6TB/s），不作裁定。",
-  "IDC 份额数据取自媒体转引，未取得IDC原报告；研发人员趋势图因多数厂商公开数据不足两个年度口径，暂未绘制。"
+  "IDC 份额数据取自媒体转引，未取得IDC原报告；研发人员趋势图因多数厂商公开数据不足两个年度口径，暂未绘制。",
+  "寒武纪、壁仞、昆仑芯、字节、腾讯、英特尔及Meta未核实到可替换原值的同口径增量。未取得更新的国内份额及年度研发数据。未获确认的过往目标不视为达产。"
  ],
  "vendors": [
   {
@@ -549,18 +538,6 @@
    ],
    "roadmap": [
     {
-     "date": "2026-01",
-     "type": "量产",
-     "text": "思元690量产(券商称)",
-     "planned": false,
-     "grade": "B",
-     "src": {
-      "name": "中财网/券商",
-      "url": "https://quotewh.cfi.cn/ybdata.aspx?id=20260503000106",
-      "date": "2026-05-03"
-     }
-    },
-    {
      "date": "2025-09",
      "type": "交付",
      "text": "完成约39.85亿元定增发行",
@@ -570,6 +547,18 @@
       "name": "中国基金报",
       "url": "https://www.chnfund.com/article/ARa6f6dc51-c9e5-24eb-9d8b-3a1bc47a762f",
       "date": "2025-06-01"
+     }
+    },
+    {
+     "date": "2026-01",
+     "type": "量产",
+     "text": "思元690量产(券商称)",
+     "planned": false,
+     "grade": "B",
+     "src": {
+      "name": "中财网/券商",
+      "url": "https://quotewh.cfi.cn/ybdata.aspx?id=20260503000106",
+      "date": "2026-05-03"
      }
     },
     {
@@ -587,16 +576,6 @@
    ],
    "news90": [
     {
-     "date": "2026-10-23",
-     "text": "Q3营收35.31亿元(+104.47%),归母净利14.04亿元(+147.74%);前三季营收95.26亿元",
-     "grade": "A",
-     "src": {
-      "name": "同花顺/10jqka 转述寒武纪三季报",
-      "url": "https://m.10jqka.com.cn/20261023/c681037312.shtml",
-      "date": "2026-10-23"
-     }
-    },
-    {
      "date": "2026-10-24",
      "text": "前三季度存货116.65亿元、Q3经营现金流为负,北向资金减持",
      "grade": "B",
@@ -607,13 +586,13 @@
      }
     },
     {
-     "date": "2026-08-07",
-     "text": "2026H1营收59.96亿元(+108.13%),净利23.11亿元;研发人员约1007人",
+     "date": "2026-10-23",
+     "text": "Q3营收35.31亿元(+104.47%),归母净利14.04亿元(+147.74%);前三季营收95.26亿元",
      "grade": "A",
      "src": {
-      "name": "IT之家 寒武纪2026上半年",
-      "url": "https://www.ithome.com/0/987/181.htm",
-      "date": "2026-08-07"
+      "name": "同花顺/10jqka 转述寒武纪三季报",
+      "url": "https://m.10jqka.com.cn/20261023/c681037312.shtml",
+      "date": "2026-10-23"
      }
     }
    ],
@@ -693,6 +672,19 @@
    "model": "对外销售",
    "partners": "代工/HBM/设计服务均未披露;中科曙光为主要客户及关联方(A/B)",
    "facts": [
+    {
+     "dim": "product",
+     "k": "深算四号",
+     "v": "海光发布深算四号，288GB显存、带宽7.2TB/s，已向部分客户和伙伴送工程样片，尚不能据此确认批量出货。",
+     "kind": "事实",
+     "grade": "B",
+     "src": {
+      "name": "科创板日报",
+      "url": "https://www.cls.cn/detail/2563090",
+      "date": "2026-12-15"
+     },
+     "verified": "2026-12-17"
+    },
     {
      "dim": "invest",
      "k": "Q3利润",
@@ -845,19 +837,6 @@
      "note": "自媒体,不上矩阵"
     },
     {
-     "dim": "product",
-     "k": "深算四号",
-     "v": "传2026年量产/H2推出,7nm+ Chiplet;性能口径各异",
-     "kind": "厂商宣称",
-     "grade": "C",
-     "src": {
-      "name": "知乎 海光DCU深度解析",
-      "url": "https://zhuanlan.zhihu.com/p/2055076465763431962",
-      "date": "2026-06-01"
-     },
-     "verified": "2026-10-31"
-    },
-    {
      "dim": "milestone",
      "k": "状态",
      "v": "深算系列DCU销售中,二号已量产;三号/四号状态无官方确认",
@@ -968,16 +947,16 @@
      }
     },
     {
-     "date": "2026",
-     "type": "量产",
-     "text": "深算四号(传7nm+ Chiplet)",
-     "planned": true,
-     "grade": "C",
+     "date": "2026-12-15",
+     "text": "海光发布深算四号，288GB显存、带宽7.2TB/s，已向部分客户和伙伴送工程样片，尚不能据此确认批量出货。",
+     "grade": "B",
      "src": {
-      "name": "知乎",
-      "url": "https://zhuanlan.zhihu.com/p/2055076465763431962",
-      "date": "2026-06-01"
-     }
+      "name": "科创板日报",
+      "url": "https://www.cls.cn/detail/2563090",
+      "date": "2026-12-15"
+     },
+     "type": "送样",
+     "planned": false
     },
     {
      "date": "2027",
@@ -990,9 +969,31 @@
       "url": "https://zhuanlan.zhihu.com/p/2055076465763431962",
       "date": "2026-06-01"
      }
+    },
+    {
+     "date": "2027",
+     "text": "计划推出使用国产LPDDR的推理版本。",
+     "grade": "B",
+     "src": {
+      "name": "科创板日报",
+      "url": "https://www.cls.cn/detail/2563090",
+      "date": "2026-12-15"
+     },
+     "type": "发布",
+     "planned": true
     }
    ],
    "news90": [
+    {
+     "date": "2026-12-15",
+     "text": "海光发布深算四号，288GB显存、带宽7.2TB/s，已向部分客户和伙伴送工程样片，尚不能据此确认批量出货。",
+     "grade": "B",
+     "src": {
+      "name": "科创板日报",
+      "url": "https://www.cls.cn/detail/2563090",
+      "date": "2026-12-15"
+     }
+    },
     {
      "date": "2026-10-19",
      "text": "三季报:Q3营收58.56亿元(+45.46%),前三季营收149.55亿元,研发44.72亿元",
@@ -1001,26 +1002,6 @@
       "name": "同花顺 海光信息前三季营收149.55亿元",
       "url": "http://stock.10jqka.com.cn/20261021/c680947259.shtml",
       "date": "2026-10-21"
-     }
-    },
-    {
-     "date": "2026-08-13",
-     "text": "半年报:营收90.99亿元(+66.52%),净利17.98亿元;经营现金流为负",
-     "grade": "A",
-     "src": {
-      "name": "每经网 海光信息上半年",
-      "url": "https://www.nbd.com.cn/articles/2026-08-13/4541458.html",
-      "date": "2026-08-13"
-     }
-    },
-    {
-     "date": "2026-07-06",
-     "text": "官宣深算DCU Day0适配腾讯混元Hy3(第三方转载,窗口外边界)",
-     "grade": "C",
-     "src": {
-      "name": "CSDN",
-      "url": "https://hwcomputing.csdn.net/6a4ceb7910ee7a33f288d25c.html",
-      "date": "2026-07-06"
      }
     }
    ],
@@ -1088,6 +1069,19 @@
    "model": "对外销售",
    "partners": "代工/HBM/设计服务未检索到官方披露;招股书细节需查原文",
    "facts": [
+    {
+     "dim": "shipment",
+     "k": "单集群交付",
+     "v": "据每日经济新闻转述公告，摩尔线程MTT S5000在一个集群交付2万卡并全部上架点亮。尚无持续训练利用率。",
+     "kind": "事实",
+     "grade": "B",
+     "src": {
+      "name": "每日经济新闻",
+      "url": "https://m.nbd.com.cn/articles/2026-12-06/4671159.html",
+      "date": "2026-12-06"
+     },
+     "verified": "2026-12-17"
+    },
     {
      "dim": "invest",
      "k": "Q3盈利",
@@ -1377,18 +1371,6 @@
      }
     },
     {
-     "date": "2026-02",
-     "type": "发布",
-     "text": "MTT S5000参数首次公开",
-     "planned": false,
-     "grade": "B",
-     "src": {
-      "name": "新浪科技 MTT S5000参数首次公开",
-      "url": "https://finance.sina.com.cn/tech/roll/2026-02-12/doc-inhmpkar4117688.shtml",
-      "date": "2026-02-12"
-     }
-    },
-    {
      "date": "2026",
      "type": "发布",
      "text": "庐山GPU有望年内上市(以正式发布为准)",
@@ -1411,9 +1393,43 @@
       "url": "https://www.sina.cn/weibo/detail/5359081851197861.html",
       "date": "2026-10-29"
      }
+    },
+    {
+     "date": "2026-02",
+     "type": "发布",
+     "text": "MTT S5000参数首次公开",
+     "planned": false,
+     "grade": "B",
+     "src": {
+      "name": "新浪科技 MTT S5000参数首次公开",
+      "url": "https://finance.sina.com.cn/tech/roll/2026-02-12/doc-inhmpkar4117688.shtml",
+      "date": "2026-02-12"
+     }
+    },
+    {
+     "date": "2026-12-06",
+     "text": "据每日经济新闻转述公告，摩尔线程MTT S5000在一个集群交付2万卡并全部上架点亮。尚无持续训练利用率。",
+     "grade": "B",
+     "src": {
+      "name": "每日经济新闻",
+      "url": "https://m.nbd.com.cn/articles/2026-12-06/4671159.html",
+      "date": "2026-12-06"
+     },
+     "type": "交付",
+     "planned": false
     }
    ],
    "news90": [
+    {
+     "date": "2026-12-06",
+     "text": "据每日经济新闻转述公告，摩尔线程MTT S5000在一个集群交付2万卡并全部上架点亮。尚无持续训练利用率。",
+     "grade": "B",
+     "src": {
+      "name": "每日经济新闻",
+      "url": "https://m.nbd.com.cn/articles/2026-12-06/4671159.html",
+      "date": "2026-12-06"
+     }
+    },
     {
      "date": "2026-10-28",
      "text": "三季报:Q3营收15.52亿元(+1773.9%),单季扣非转正;前三季研发13.40亿元",
@@ -1422,26 +1438,6 @@
       "name": "新浪科技 摩尔线程Q3营收15.52亿元",
       "url": "https://finance.sina.com.cn/tech/roll/2026-10-29/doc-iniwwiey2814542.shtml",
       "date": "2026-10-29"
-     }
-    },
-    {
-     "date": "2026-09-07",
-     "text": "投资者关系记录:花港产品系列投入,庐山GPU有望年内上市",
-     "grade": "A",
-     "src": {
-      "name": "巨潮资讯",
-      "url": "http://dataclouds.cninfo.com.cn/shgonggao/investor/2026/20260907/0f4859c8bc5a56ff3e39a54ac9cd22ec.pdf",
-      "date": "2026-09-07"
-     }
-    },
-    {
-     "date": "2026-08-09",
-     "text": "半年报:营收17.36亿元(+147.42%),研发7.69亿元,S5000集群规模化销售",
-     "grade": "A",
-     "src": {
-      "name": "财联社 摩尔线程上半年营收+147.42%",
-      "url": "https://www.cls.cn/detail/2449287",
-      "date": "2026-08-09"
      }
     }
    ],
@@ -1496,6 +1492,19 @@
    "model": "对外销售",
    "partners": "工艺称“全国产7nm”,代工厂未获官方点名(中芯国际为第三方页面说法,C级);HBM称依赖进口,招股书称HBM/EDA/IP存在外部依赖(B)",
    "facts": [
+    {
+     "dim": "product",
+     "k": "曦云C700",
+     "v": "沐曦称曦云C700核心设计和功能验证大部分完成，正做性能调优，未确认量产。",
+     "kind": "事实",
+     "grade": "B",
+     "src": {
+      "name": "证券时报",
+      "url": "https://finance.eastmoney.com/a/202611163931949318.html",
+      "date": "2026-11-16"
+     },
+     "verified": "2026-12-17"
+    },
     {
      "dim": "invest",
      "k": "Q3",
@@ -1773,15 +1782,15 @@
      }
     },
     {
-     "date": "2026-Q2",
-     "type": "流片",
-     "text": "C700流片测试(招股书规划;说明会称仍在收尾)",
+     "date": "2027-H2",
+     "type": "量产",
+     "text": "C700大规模量产(机构预测口径)",
      "planned": true,
-     "grade": "A",
+     "grade": "B",
      "src": {
-      "name": "科创招股书梳理之沐曦篇",
-      "url": "https://pdf.dfcfw.com/pdf/H3_AP202507071704423677_1.pdf?1751882546000.pdf=",
-      "date": "2025-07-07"
+      "name": "快科技 曦云C700功能验证接近完成",
+      "url": "https://news.mydrivers.com/1/1150/1150911.htm",
+      "date": "2026-09-14"
      }
     },
     {
@@ -1795,21 +1804,19 @@
       "url": "https://pdf.dfcfw.com/pdf/H3_AP202507071704423677_1.pdf?1751882546000.pdf=",
       "date": "2025-07-07"
      }
-    },
-    {
-     "date": "2027-H2",
-     "type": "量产",
-     "text": "C700大规模量产(机构预测口径)",
-     "planned": true,
-     "grade": "B",
-     "src": {
-      "name": "快科技 曦云C700功能验证接近完成",
-      "url": "https://news.mydrivers.com/1/1150/1150911.htm",
-      "date": "2026-09-14"
-     }
     }
    ],
    "news90": [
+    {
+     "date": "2026-11-16",
+     "text": "沐曦称曦云C700核心设计和功能验证大部分完成，正做性能调优，未确认量产。",
+     "grade": "B",
+     "src": {
+      "name": "证券时报",
+      "url": "https://finance.eastmoney.com/a/202611163931949318.html",
+      "date": "2026-11-16"
+     }
+    },
     {
      "date": "2026-10-29",
      "text": "三季报:Q3营收15.00亿元(+367%),前三季营收28.24亿元,归母净利6.39亿元",
@@ -1828,16 +1835,6 @@
       "name": "新浪科技 沐曦前三季度扭亏C600量产",
       "url": "https://finance.sina.com.cn/tech/roll/2026-10-19/doc-inivtpwt6195526.shtml",
       "date": "2026-10-19"
-     }
-    },
-    {
-     "date": "2026-09-07",
-     "text": "半年度业绩说明会:C700研发进入收尾阶段",
-     "grade": "B",
-     "src": {
-      "name": "快科技 曦云C700功能验证接近完成",
-      "url": "https://news.mydrivers.com/1/1150/1150911.htm",
-      "date": "2026-09-14"
      }
     }
    ],
@@ -2307,16 +2304,6 @@
       "url": "https://www.sohu.com/a/1081178602_128469",
       "date": "2026-09-24"
      }
-    },
-    {
-     "date": "2026-08-28",
-     "text": "发布中期业绩:营收12.36亿元(+1997.6%),亏损3.77亿元",
-     "grade": "A",
-     "src": {
-      "name": "腾讯新闻转载壁仞2026中期业绩",
-      "url": "https://news.qq.com/rain/a/20260828A0A6N200",
-      "date": "2026-08-28"
-     }
     }
    ],
    "rd": [
@@ -2394,6 +2381,19 @@
    "model": "对外销售",
    "partners": "据一份第三方报告:L600采用中芯国际7nm+长电科技CoWoS+HBM3e(C,未获官方确认)",
    "facts": [
+    {
+     "dim": "supply",
+     "k": "供应合作",
+     "v": "燧原公告正与多家国内半导体伙伴合作打造国产供应链云端AI芯片，未给新增供货数量。",
+     "kind": "事实",
+     "grade": "A",
+     "src": {
+      "name": "燧原科技",
+      "url": "https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-20/688801_20261120_WAXX.pdf#page=1",
+      "date": "2026-11-20"
+     },
+     "verified": "2026-12-17"
+    },
     {
      "dim": "invest",
      "k": "科创板上市",
@@ -2715,6 +2715,16 @@
    ],
    "news90": [
     {
+     "date": "2026-11-20",
+     "text": "燧原公告正与多家国内半导体伙伴合作打造国产供应链云端AI芯片，未给新增供货数量。",
+     "grade": "A",
+     "src": {
+      "name": "燧原科技",
+      "url": "https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-20/688801_20261120_WAXX.pdf#page=1",
+      "date": "2026-11-20"
+     }
+    },
+    {
      "date": "2026-10-30",
      "text": "披露三季报:前三季度营收23.32亿元,亏损7.54亿元",
      "grade": "A",
@@ -2722,36 +2732,6 @@
       "name": "同花顺/上海证券报",
       "url": "http://stock.10jqka.com.cn/20261030/c681314928.shtml",
       "date": "2026-10-30"
-     }
-    },
-    {
-     "date": "2026-09-14",
-     "text": "上市后首份业绩披露,83%收入依赖腾讯",
-     "grade": "A",
-     "src": {
-      "name": "腾讯新闻",
-      "url": "https://news.qq.com/rain/a/20260914A05JLL00",
-      "date": "2026-09-14"
-     }
-    },
-    {
-     "date": "2026-09-11",
-     "text": "科创板上市首日开盘+188%",
-     "grade": "A",
-     "src": {
-      "name": "21财经",
-      "url": "https://m.21jingji.com/article/20260911/herald/5c0a9ce37277791465eda647260dde4d.html",
-      "date": "2026-09-11"
-     }
-    },
-    {
-     "date": "2026-08-31",
-     "text": "确定发行价142.18元/股",
-     "grade": "A",
-     "src": {
-      "name": "21财经",
-      "url": "https://m.21jingji.com/article/20260831/herald/783533a1593a76832e202c81e7bc900c.html",
-      "date": "2026-08-31"
      }
     }
    ],
@@ -2782,6 +2762,19 @@
    "model": "对外销售",
    "partners": "代工厂未披露;7nm工艺(招股书引弗若斯特沙利文)(A);持有盛合晶微股权(A)",
    "facts": [
+    {
+     "dim": "shipment",
+     "k": "前十个月出货",
+     "v": "天数智芯公告2026年1—10月累计芯片出货超过8万片，为未经审计的业务数据，非单季订单。",
+     "kind": "事实",
+     "grade": "A",
+     "src": {
+      "name": "天数智芯",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1102/2026110203299.pdf#page=1",
+      "date": "2026-11-02"
+     },
+     "verified": "2026-12-17"
+    },
     {
      "dim": "invest",
      "k": "港股上市",
@@ -3102,6 +3095,16 @@
    ],
    "news90": [
     {
+     "date": "2026-11-02",
+     "text": "天数智芯公告2026年1—10月累计芯片出货超过8万片，为未经审计的业务数据，非单季订单。",
+     "grade": "A",
+     "src": {
+      "name": "天数智芯",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1102/2026110203299.pdf#page=1",
+      "date": "2026-11-02"
+     }
+    },
+    {
      "date": "2026-10-28",
      "text": "联动科技称与天数智芯达成GPU测试战略合作",
      "grade": "B",
@@ -3139,16 +3142,6 @@
       "name": "财闻网",
       "url": "https://www.caiwennews.com/article/1650738.shtml",
       "date": "2026-10-14"
-     }
-    },
-    {
-     "date": "2026-08-29",
-     "text": "中期业绩:营收9.46亿元,扭亏,毛利率降至17.2%",
-     "grade": "A",
-     "src": {
-      "name": "腾讯新闻转载",
-      "url": "https://news.qq.com/rain/a/20260829A0615200",
-      "date": "2026-08-29"
      }
     }
    ],
@@ -3534,18 +3527,7 @@
      }
     }
    ],
-   "news90": [
-    {
-     "date": "2026-08-20",
-     "text": "百度财报会:承认正推进昆仑芯上市,尚未申报招股书",
-     "grade": "A",
-     "src": {
-      "name": "新浪财经",
-      "url": "https://finance.sina.com.cn/roll/2026-08-20/doc-ininxkrv6763802.shtml",
-      "date": "2026-08-20"
-     }
-    }
-   ],
+   "news90": [],
    "rd": [],
    "headcount": []
   },
@@ -3560,6 +3542,19 @@
    "model": "两者",
    "partners": "未披露(代工/HBM合作方公开信息未见)",
    "facts": [
+    {
+     "dim": "product",
+     "k": "真武商用",
+     "v": "阿里称真武M890超节点实例已规模商用，预计2027年一季度量产V900，二季度超节点规模商用。",
+     "kind": "事实",
+     "grade": "A",
+     "src": {
+      "name": "阿里巴巴",
+      "url": "https://data.alibabagroup.com/ecms-files/1508695866/87d58f6a-5e0e-4114-a706-92716642156a/EN%20Sep%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf#page=4",
+      "date": "2026-11-19"
+     },
+     "verified": "2026-12-17"
+    },
     {
      "dim": "invest",
      "k": "分拆上市",
@@ -3863,18 +3858,6 @@
      }
     },
     {
-     "date": "2026-12",
-     "type": "流片",
-     "text": "二代芯片下半年流片(管理层表述)",
-     "planned": true,
-     "grade": "B",
-     "src": {
-      "name": "全球半导体观察",
-      "url": "https://www.dramx.com/News/AI/20260821-41013.html",
-      "date": "2026-08-21"
-     }
-    },
-    {
      "date": "2026-09-22",
      "type": "发布",
      "text": "真武V900、倚天CPU路线图发布",
@@ -3884,6 +3867,30 @@
       "name": "新浪财经",
       "url": "https://finance.sina.com.cn/china/gncj/2026-09-22/doc-inissiti8969958.shtml",
       "date": "2026-09-22"
+     }
+    },
+    {
+     "date": "2026-11-19",
+     "text": "阿里称真武M890超节点实例已规模商用，预计2027年一季度量产V900，二季度超节点规模商用。",
+     "grade": "A",
+     "src": {
+      "name": "阿里巴巴",
+      "url": "https://data.alibabagroup.com/ecms-files/1508695866/87d58f6a-5e0e-4114-a706-92716642156a/EN%20Sep%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf#page=4",
+      "date": "2026-11-19"
+     },
+     "type": "商用",
+     "planned": false
+    },
+    {
+     "date": "2026-12",
+     "type": "流片",
+     "text": "二代芯片下半年流片(管理层表述)",
+     "planned": true,
+     "grade": "B",
+     "src": {
+      "name": "全球半导体观察",
+      "url": "https://www.dramx.com/News/AI/20260821-41013.html",
+      "date": "2026-08-21"
      }
     },
     {
@@ -3909,9 +3916,43 @@
       "url": "https://finance.sina.com.cn/tech/discovery/2026-09-22/doc-inisspzc6965173.shtml",
       "date": "2026-09-22"
      }
+    },
+    {
+     "date": "2027-Q1",
+     "text": "真武V900预计量产。",
+     "grade": "A",
+     "src": {
+      "name": "阿里巴巴",
+      "url": "https://data.alibabagroup.com/ecms-files/1508695866/87d58f6a-5e0e-4114-a706-92716642156a/EN%20Sep%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf#page=4",
+      "date": "2026-11-19"
+     },
+     "type": "量产",
+     "planned": true
+    },
+    {
+     "date": "2027-Q2",
+     "planned": true,
+     "type": "商用",
+     "text": "V900超节点预计规模商用。",
+     "grade": "A",
+     "src": {
+      "name": "阿里巴巴",
+      "url": "https://data.alibabagroup.com/ecms-files/1508695866/87d58f6a-5e0e-4114-a706-92716642156a/EN%20Sep%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf#page=4",
+      "date": "2026-11-19"
+     }
     }
    ],
    "news90": [
+    {
+     "date": "2026-11-19",
+     "text": "阿里称真武M890超节点实例已规模商用，预计2027年一季度量产V900，二季度超节点规模商用。",
+     "grade": "A",
+     "src": {
+      "name": "阿里巴巴",
+      "url": "https://data.alibabagroup.com/ecms-files/1508695866/87d58f6a-5e0e-4114-a706-92716642156a/EN%20Sep%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf#page=4",
+      "date": "2026-11-19"
+     }
+    },
     {
      "date": "2026-09-22",
      "text": "云栖大会发布真武V900(216GB,1200GB/s,FP8/FP4),2027Q1量产;同期披露倚天CPU路线图",
@@ -3920,36 +3961,6 @@
       "name": "新浪财经",
       "url": "https://finance.sina.com.cn/china/gncj/2026-09-22/doc-inissiti8969958.shtml",
       "date": "2026-09-22"
-     }
-    },
-    {
-     "date": "2026-08-21",
-     "text": "管理层称平头哥二代芯片预计下半年流片、产出",
-     "grade": "B",
-     "src": {
-      "name": "全球半导体观察",
-      "url": "https://www.dramx.com/News/AI/20260821-41013.html",
-      "date": "2026-08-21"
-     }
-    },
-    {
-     "date": "2026-08-21",
-     "text": "阿里6月季度资本开支同比增75%,管理层称AI算力投资回报确定性高",
-     "grade": "B",
-     "src": {
-      "name": "新浪财经",
-      "url": "https://finance.sina.cn/stock/jdts/2026-08-21/detail-inipaent8146682.d.html?vt=4&cid=76993&node_id=76993",
-      "date": "2026-08-21"
-     }
-    },
-    {
-     "date": "2026-08-20",
-     "text": "财报会披露真武系列已落地超650家企业客户,M890超节点实例上线阿里云",
-     "grade": "A",
-     "src": {
-      "name": "新浪科技",
-      "url": "https://finance.sina.com.cn/tech/roll/2026-08-20/doc-ininynci6675556.shtml",
-      "date": "2026-08-20"
      }
     }
    ],
@@ -4508,18 +4519,7 @@
      }
     }
    ],
-   "news90": [
-    {
-     "date": "2026-08-12",
-     "text": "腾讯Q2资本开支527.84亿元(+176%),主要用于算力采购",
-     "grade": "A",
-     "src": {
-      "name": "腾讯新闻",
-      "url": "https://news.qq.com/rain/a/20260813A06LWC00",
-      "date": "2026-08-13"
-     }
-    }
-   ],
+   "news90": [],
    "rd": [],
    "headcount": []
   },
@@ -4534,6 +4534,32 @@
    "model": "对外销售",
    "partners": "代工/先进封装:台积电(未在本次检索中获得一手来源);HBM供应商:未披露(本次检索未取得一手来源)",
    "facts": [
+    {
+     "dim": "invest",
+     "k": "FY27第三季",
+     "v": "英伟达季度营收1158亿美元，同比增长103%，数据中心1076亿美元，增长110%。下季指引未计中国数据中心计算收入。",
+     "kind": "事实",
+     "grade": "A",
+     "src": {
+      "name": "英伟达",
+      "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx",
+      "date": "2026-11-17"
+     },
+     "verified": "2026-12-17"
+    },
+    {
+     "dim": "supply",
+     "k": "对华供货",
+     "v": "据路透社，英伟达暂停部分对华交付，涉及L20、RTX PRO 5000和6000D，取消5500原定12月小批量交付。未见全面禁售公告。",
+     "kind": "事实",
+     "grade": "B",
+     "src": {
+      "name": "路透社",
+      "url": "https://www.reuters.com/world/china/nvidia-halts-china-shipments-ai-chips-that-comply-with-us-export-rules-sources-2026-12-15/",
+      "date": "2026-12-15"
+     },
+     "verified": "2026-12-17"
+    },
     {
      "dim": "invest",
      "k": "研发费用",
@@ -4783,13 +4809,23 @@
    ],
    "news90": [
     {
-     "date": "2026-08-26",
-     "text": "Q2 FY2027数据中心收入约890亿美元(+117%);Q3指引1080亿美元,不含中国数据中心算力",
+     "date": "2026-12-15",
+     "text": "据路透社，英伟达暂停部分对华交付，涉及L20、RTX PRO 5000和6000D，取消5500原定12月小批量交付。未见全面禁售公告。",
      "grade": "B",
      "src": {
-      "name": "Yahoo Finance: Nvidia tops Q2 expectations",
-      "url": "https://finance.yahoo.com/markets/stocks/article/nvidia-tops-q2-expectations-offers-strong-q3-outlook-revenue-96-billion-112502189.html",
-      "date": "2026-08-26"
+      "name": "路透社",
+      "url": "https://www.reuters.com/world/china/nvidia-halts-china-shipments-ai-chips-that-comply-with-us-export-rules-sources-2026-12-15/",
+      "date": "2026-12-15"
+     }
+    },
+    {
+     "date": "2026-11-17",
+     "text": "英伟达季度营收1158亿美元，同比增长103%，数据中心1076亿美元，增长110%。下季指引未计中国数据中心计算收入。",
+     "grade": "A",
+     "src": {
+      "name": "英伟达",
+      "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx",
+      "date": "2026-11-17"
      }
     }
    ],
@@ -4833,6 +4869,19 @@
    "model": "对外销售",
    "partners": "OpenAI(A:6GW协议);Oracle、Anthropic(B:MI450/Helios部署);代工/HBM:未披露(本次未取得一手来源)",
    "facts": [
+    {
+     "dim": "invest",
+     "k": "三季度数据中心",
+     "v": "AMD三季度数据中心收入85亿美元，同比增长97%，包含EPYC处理器与Instinct MI450系列，不能视作GPU单独收入。",
+     "kind": "事实",
+     "grade": "A",
+     "src": {
+      "name": "AMD",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results?edition=20261103",
+      "date": "2026-11-03"
+     },
+     "verified": "2026-12-17"
+    },
     {
      "dim": "invest",
      "k": "OpenAI认股权",
@@ -5094,13 +5143,13 @@
    ],
    "news90": [
     {
-     "date": "2026-08-04",
-     "text": "Q2 2026数据中心收入67亿美元,同比+107%;Q3指引约130亿美元",
+     "date": "2026-11-03",
+     "text": "AMD三季度数据中心收入85亿美元，同比增长97%，包含EPYC处理器与Instinct MI450系列，不能视作GPU单独收入。",
      "grade": "A",
      "src": {
-      "name": "AMD 8-K Q2 2026 业绩稿 (SEC)",
-      "url": "https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000121/q22026991.htm",
-      "date": "2026-08-04"
+      "name": "AMD",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results?edition=20261103",
+      "date": "2026-11-03"
      }
     },
     {
@@ -5358,16 +5407,6 @@
       "url": "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results",
       "date": "2026-10-29"
      }
-    },
-    {
-     "date": "2026-09-01",
-     "text": "报道称Crescent Island更名GPU D-Series,公布1.3 PFLOPS FP8与1.5TB/s带宽",
-     "grade": "B",
-     "src": {
-      "name": "Tom's Hardware: Crescent Island / GPU D-Series",
-      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/intels-crescent-island-ai-accelerator-officially-powers-new-gpu-d-series-products-chip-delivers-1-3-peak-pflops-of-fp8-compute-and-1-5-tb-s-of-memory-bandwidth",
-      "date": "2026-09-01"
-     }
     }
    ],
    "rd": [
@@ -5397,6 +5436,19 @@
    "model": "两者",
    "partners": "设计服务:博通(B,据报道长期协议至2031年;另有联发科参与TPU 8的报道,C级未采信);代工:台积电(B,行业报道);HBM:未披露具体供应商",
    "facts": [
+    {
+     "dim": "product",
+     "k": "TPU第八代扩展",
+     "v": "谷歌发布面向保密推理的TPU 8tx及面向超长上下文的8i Max，未单列两款系统销量。",
+     "kind": "事实",
+     "grade": "A",
+     "src": {
+      "name": "谷歌云",
+      "url": "https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max",
+      "date": "2026-11-09"
+     },
+     "verified": "2026-12-17"
+    },
     {
      "dim": "invest",
      "k": "资本开支",
@@ -5656,6 +5708,18 @@
      }
     },
     {
+     "date": "2026-11-09",
+     "text": "谷歌发布面向保密推理的TPU 8tx及面向超长上下文的8i Max，未单列两款系统销量。",
+     "grade": "A",
+     "src": {
+      "name": "谷歌云",
+      "url": "https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max",
+      "date": "2026-11-09"
+     },
+     "type": "发布",
+     "planned": false
+    },
+    {
      "date": "2026-Q2",
      "type": "交付",
      "text": "首次确认TPU系统直接销售收入",
@@ -5682,6 +5746,26 @@
    ],
    "news90": [
     {
+     "date": "2026-11-09",
+     "text": "谷歌发布面向保密推理的TPU 8tx及面向超长上下文的8i Max，未单列两款系统销量。",
+     "grade": "A",
+     "src": {
+      "name": "谷歌云",
+      "url": "https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max",
+      "date": "2026-11-09"
+     }
+    },
+    {
+     "date": "2026-10-30",
+     "text": "报道:Anthropic向Google Cloud承诺至少1145亿美元云支出并采购大额TPU(二手)",
+     "grade": "C",
+     "src": {
+      "name": "Motley Fool: Anthropic支出",
+      "url": "https://www.fool.com/investing/2026/10/30/5-ai-stocks-set-to-win-big-from-anthropics-spendin/",
+      "date": "2026-10-30"
+     }
+    },
+    {
      "date": "2026-10-29",
      "text": "Alphabet Q3:TPU系统库存133亿美元,管理层称2027年TPU系统收入将明显增长",
      "grade": "B",
@@ -5699,16 +5783,6 @@
       "name": "Alphabet 2026Q3 8-K 附件99.1",
       "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm",
       "date": "2026-10-28"
-     }
-    },
-    {
-     "date": "2026-10-30",
-     "text": "报道:Anthropic向Google Cloud承诺至少1145亿美元云支出并采购大额TPU(二手)",
-     "grade": "C",
-     "src": {
-      "name": "Motley Fool: Anthropic支出",
-      "url": "https://www.fool.com/investing/2026/10/30/5-ai-stocks-set-to-win-big-from-anthropics-spendin/",
-      "date": "2026-10-30"
      }
     }
    ],
@@ -5739,6 +5813,19 @@
    "model": "自用",
    "partners": "设计:自研Annapurna Labs;设计服务:Alchip(据台湾媒体报道,B/C)、Marvell(与AWS有五年定制芯片协议,但公告未点名Trainium,未证实);代工:台积电3nm(TrendForce报道,B);HBM:未披露",
    "facts": [
+    {
+     "dim": "product",
+     "k": "自研系统",
+     "v": "AWS介绍采用Trainium3SR的Trn3SR系统，预计Trainium4 UltraServers于2027年下半年投产。",
+     "kind": "事实",
+     "grade": "A",
+     "src": {
+      "name": "AWS",
+      "url": "https://aws.amazon.com/jp/blogs/aws/aws-builds-for-more-ambitious-agents/",
+      "date": "2026-12-01"
+     },
+     "verified": "2026-12-17"
+    },
     {
      "dim": "invest",
      "k": "资本开支",
@@ -5959,6 +6046,18 @@
      }
     },
     {
+     "date": "2026-12-01",
+     "text": "AWS介绍采用Trainium3SR的Trn3SR系统，预计Trainium4 UltraServers于2027年下半年投产。",
+     "grade": "A",
+     "src": {
+      "name": "AWS",
+      "url": "https://aws.amazon.com/jp/blogs/aws/aws-builds-for-more-ambitious-agents/",
+      "date": "2026-12-01"
+     },
+     "type": "发布",
+     "planned": false
+    },
+    {
      "date": "2027",
      "type": "交付",
      "text": "Trainium4预计交付(据报道)",
@@ -5969,17 +6068,29 @@
       "url": "https://www.naddod.com/ai-insights/amazon-3nm-ai-chip-trainium3-deep-dive",
       "date": "2025-12-05"
      }
+    },
+    {
+     "date": "2027-H2",
+     "text": "Trainium4 UltraServers预计投产。",
+     "grade": "A",
+     "src": {
+      "name": "AWS",
+      "url": "https://aws.amazon.com/jp/blogs/aws/aws-builds-for-more-ambitious-agents/",
+      "date": "2026-12-01"
+     },
+     "type": "量产",
+     "planned": true
     }
    ],
    "news90": [
     {
-     "date": "2026-10-29",
-     "text": "Amazon Q3:现金资本开支759亿美元,全年指引约2200亿美元,2027年更高",
+     "date": "2026-12-01",
+     "text": "AWS介绍采用Trainium3SR的Trn3SR系统，预计Trainium4 UltraServers于2027年下半年投产。",
      "grade": "A",
      "src": {
-      "name": "Amazon 2026Q3业绩公告",
-      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx",
-      "date": "2026-10-29"
+      "name": "AWS",
+      "url": "https://aws.amazon.com/jp/blogs/aws/aws-builds-for-more-ambitious-agents/",
+      "date": "2026-12-01"
      }
     },
     {
@@ -5990,6 +6101,16 @@
       "name": "SimpleTechTrend Amazon Q3",
       "url": "https://www.simpletechtrend.com/en/post/amazon-q3-fy2026-earnings-aws-trainium-backlog-en",
       "date": "2026-10-30"
+     }
+    },
+    {
+     "date": "2026-10-29",
+     "text": "Amazon Q3:现金资本开支759亿美元,全年指引约2200亿美元,2027年更高",
+     "grade": "A",
+     "src": {
+      "name": "Amazon 2026Q3业绩公告",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx",
+      "date": "2026-10-29"
      }
     }
    ],
@@ -6007,6 +6128,19 @@
    "model": "自用",
    "partners": "代工:台积电3nm(B);设计服务:Global Unichip(分析师猜测,C)、Maia 300的Marvell/博通角色未证实;HBM:SK hynix(TrendForce引述,微软未确认,C);另可访问OpenAI芯片系统IP(B)",
    "facts": [
+    {
+     "dim": "product",
+     "k": "Maia 300",
+     "v": "微软公布Maia 300，称相对领先GPU系统每瓦Token产出有望提升逾40%。厂商预期，未核实同模型实测。",
+     "kind": "事实",
+     "grade": "A",
+     "src": {
+      "name": "微软",
+      "url": "https://news.microsoft.com/events/wp-content/uploads/2026/11/Nadella_TRANSCRIPT_Ignite-Keynote_Nov-2026.pdf#page=10",
+      "date": "2026-11-17"
+     },
+     "verified": "2026-12-17"
+    },
     {
      "dim": "invest",
      "k": "资本开支",
@@ -6227,6 +6361,18 @@
      }
     },
     {
+     "date": "2026-11-17",
+     "text": "微软公布Maia 300，称相对领先GPU系统每瓦Token产出有望提升逾40%。厂商预期，未核实同模型实测。",
+     "grade": "A",
+     "src": {
+      "name": "微软",
+      "url": "https://news.microsoft.com/events/wp-content/uploads/2026/11/Nadella_TRANSCRIPT_Ignite-Keynote_Nov-2026.pdf#page=10",
+      "date": "2026-11-17"
+     },
+     "type": "发布",
+     "planned": false
+    },
+    {
      "date": "2027",
      "type": "量产",
      "text": "Maia 300大规模部署",
@@ -6241,6 +6387,16 @@
    ],
    "news90": [
     {
+     "date": "2026-11-17",
+     "text": "微软公布Maia 300，称相对领先GPU系统每瓦Token产出有望提升逾40%。厂商预期，未核实同模型实测。",
+     "grade": "A",
+     "src": {
+      "name": "微软",
+      "url": "https://news.microsoft.com/events/wp-content/uploads/2026/11/Nadella_TRANSCRIPT_Ignite-Keynote_Nov-2026.pdf#page=10",
+      "date": "2026-11-17"
+     }
+    },
+    {
      "date": "2026-10-29",
      "text": "微软FY27Q1:总资本开支452亿美元,Q2预计超500亿,日历2026约1700亿",
      "grade": "B",
@@ -6251,16 +6407,6 @@
      }
     },
     {
-     "date": "2026-10-12",
-     "text": "微软发布Maia 300,称Maia将主要用于推理,2027年起大规模部署",
-     "grade": "B",
-     "src": {
-      "name": "CNBC Maia主要用于推理",
-      "url": "https://www.cnbc.com/2026/10/12/microsoft-will-mainly-use-its-maia-chips-for-ai-inference.html",
-      "date": "2026-10-12"
-     }
-    },
-    {
      "date": "2026-10-13",
      "text": "分析师称Maia 300可能利好Marvell与台积电(观点)",
      "grade": "C",
@@ -6268,6 +6414,16 @@
       "name": "GuruFocus Maia 300 Marvell/TSMC",
       "url": "https://www.gurufocus.com/news/9024576/microsofts-maia-300-could-be-a-win-for-marvell-and-tsmc",
       "date": "2026-10-13"
+     }
+    },
+    {
+     "date": "2026-10-12",
+     "text": "微软发布Maia 300,称Maia将主要用于推理,2027年起大规模部署",
+     "grade": "B",
+     "src": {
+      "name": "CNBC Maia主要用于推理",
+      "url": "https://www.cnbc.com/2026/10/12/microsoft-will-mainly-use-its-maia-chips-for-ai-inference.html",
+      "date": "2026-10-12"
      }
     }
    ],
@@ -6474,9 +6630,9 @@
      }
     },
     {
-     "date": "2027-Q1",
+     "date": "2027-H2",
      "type": "量产",
-     "text": "MTIA 450目标量产",
+     "text": "MTIA 500目标量产",
      "planned": true,
      "grade": "B",
      "src": {
@@ -6486,9 +6642,9 @@
      }
     },
     {
-     "date": "2027-H2",
+     "date": "2027-Q1",
      "type": "量产",
-     "text": "MTIA 500目标量产",
+     "text": "MTIA 450目标量产",
      "planned": true,
      "grade": "B",
      "src": {
@@ -6524,6 +6680,19 @@
    "model": "自用",
    "partners": "设计服务:博通(A,官方公告);代工:台积电(A/B);系统集成:Celestica(B);HBM:三星HBM4(TrendForce报道,未证实,C)",
    "facts": [
+    {
+     "dim": "milestone",
+     "k": "拟部署规模",
+     "v": "据路透社转述，OpenAI正洽谈在SB Energy数据中心部署约300MW的Jalapeño芯片。未确认签约、上电或具体卡数。",
+     "kind": "事实",
+     "grade": "B",
+     "src": {
+      "name": "路透社",
+      "url": "https://www.reuters.com/business/media-telecom/openai-talks-put-its-jalapeo-ai-chips-sb-energy-data-center-information-reports-2026-12-02/",
+      "date": "2026-12-02"
+     },
+     "verified": "2026-12-17"
+    },
     {
      "dim": "invest",
      "k": "融资传闻",
@@ -6727,18 +6896,6 @@
      }
     },
     {
-     "date": "2026-12",
-     "type": "交付",
-     "text": "Jalapeño开始数据中心部署",
-     "planned": true,
-     "grade": "A",
-     "src": {
-      "name": "OpenAI Jalapeño官方发布",
-      "url": "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/",
-      "date": "2026-06-24"
-     }
-    },
-    {
      "date": "2029",
      "type": "交付",
      "text": "10GW部署完成",
@@ -6753,13 +6910,13 @@
    ],
    "news90": [
     {
-     "date": "2026-08-26",
-     "text": "TrendForce:OpenAI Jalapeño亮相,三星据报道供应HBM4",
+     "date": "2026-12-02",
+     "text": "据路透社转述，OpenAI正洽谈在SB Energy数据中心部署约300MW的Jalapeño芯片。未确认签约、上电或具体卡数。",
      "grade": "B",
      "src": {
-      "name": "TrendForce OpenAI Jalapeño",
-      "url": "https://www.trendforce.com/news/2026/08/26/news-openai-debuts-jalapeno-ai-inference-chip-with-samsung-reportedly-supplying-hbm4/",
-      "date": "2026-08-26"
+      "name": "路透社",
+      "url": "https://www.reuters.com/business/media-telecom/openai-talks-put-its-jalapeo-ai-chips-sb-energy-data-center-information-reports-2026-12-02/",
+      "date": "2026-12-02"
      }
     },
     {
@@ -7016,6 +7173,16 @@
     }
    ],
    "news90": [
+    {
+     "date": "2026-12-03",
+     "text": "据路透社转述The Information，特斯拉AI4.5项目可能取消。未经公司确认，不据此调整量产判断。",
+     "grade": "C",
+     "src": {
+      "name": "路透社",
+      "url": "https://www.reuters.com/business/autos-transportation/tesla-scraps-ai45-chip-over-memory-bandwidth-issues-information-reports-2026-12-03/",
+      "date": "2026-12-03"
+     }
+    },
     {
      "date": "2026-10-22",
      "text": "Q3业绩会:AI5量产约2027年4月;Terafab 2028Q3目标产出可用芯片",
