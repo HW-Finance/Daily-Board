@@ -1,18 +1,10 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>每日看板</title>
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-</head>
-<body>
+<!doctype html><html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow,noarchive"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>每日科技简报</title>
 
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
 /* Layout: two views under one app bar. 每日新闻 is a reading board that follows the viewer's theme;
-   经营看板 is a fixed dark "cockpit": six zone tiles that open into leaders, earnings, markets,
+   经营看板 is a fixed dark "cockpit": thematic cards and data views for chips, earnings, markets,
    policy, calendar views. Huawei is always the one highlighted mark in every chart. */
 :root {
   --bg: #F3F6F7; --surface: #FFFFFF; --ink: #15202B; --muted: #5A6875; --line: #D9E0E5;
@@ -109,7 +101,10 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
 .note p, .k-ai .pts p { margin: 0; max-width: none; }
 .note p + p { margin-top: 6px; }
 .keys .ai { margin-top: 6px; }
-.keys .ai .note { font-size: 14px; }
+.story > p, .ai .note { line-height: 1.83; overflow-wrap: anywhere; }
+.ai .note p + p { margin-top: 10px; }
+.keys li { min-width: 0; }
+.keys .ai .note { font-size: 15px; }
 .k-ai .pts { padding: 12px 14px; background: var(--note-bg); border-radius: 0 6px 6px 6px; color: var(--note-ink); font-size: 14px; line-height: 1.8; }
 .k-ai .pts p { padding: 0; background: none; border-radius: 0; }
 .k-ai .pts p + p { margin-top: 6px; }
@@ -182,26 +177,6 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
 .av { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--k-fg); background: var(--k-accent-soft); border: 1px solid var(--k-line); color: var(--k-accent); flex: none; position: relative; }
 .av.is-new { box-shadow: 0 0 0 2px var(--k-panel), 0 0 0 4px var(--k-accent); }
 
-/* leaders */
-.leaders { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 20px; align-items: start; }
-.l-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.l-card { position: relative; background: var(--k-panel); border: 1px solid var(--k-line); border-radius: 10px; padding: 12px 6px 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; text-align: center; }
-.l-card:hover { background: var(--k-panel-2); }
-.l-card[aria-pressed="true"] { border-color: var(--k-accent); background: var(--k-panel-2); }
-.l-card .nm { font-size: 14px; font-weight: 600; color: var(--k-fg); line-height: 1.3; }
-.l-card .co { font-size: 11px; color: var(--k-muted); line-height: 1.2; }
-.badge { position: absolute; top: 6px; right: 6px; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 10px; background: var(--k-accent); color: var(--k-accent-ink); letter-spacing: .04em; }
-.dot { position: absolute; top: 8px; left: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--k-neg); }
-.star { position: absolute; bottom: 6px; right: 8px; font-size: 12px; color: var(--k-accent); }
-.l-detail { background: var(--k-panel); border: 1px solid var(--k-line); border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.l-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.l-head .who { flex: 1; min-width: 0; }
-.l-head h2 { font-family: var(--display); font-size: 22px; margin: 0; color: var(--k-fg); }
-.l-head .ttl { font-size: 13px; color: var(--k-muted); }
-.follow { border: 1px solid var(--k-line); background: transparent; color: var(--k-muted); border-radius: 6px; padding: 5px 12px; cursor: pointer; font-size: 13px; }
-.follow[aria-pressed="true"] { border-color: var(--k-accent); color: var(--k-accent); }
-.quote { border-top: 1px solid var(--k-line); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
-.q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--k-muted); }
 .chip { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--k-line); color: var(--k-muted); white-space: nowrap; }
 .chip.new { border-color: var(--k-accent); color: var(--k-accent); }
 .q-text { font-size: 17px; line-height: 1.7; color: var(--k-fg); margin: 0; font-family: var(--display); font-weight: 600; }
@@ -382,6 +357,19 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
 .cp-pb .dt { font-family: var(--mono); font-size: 12px; color: var(--k-accent); margin-right: 6px; }
 @media (max-width: 560px) { .cp-mx { min-width: 1300px; } }
 
+
+.cp-filters .fl { flex-wrap: wrap; }
+.cp-mx .cv[title], .cp-tl circle { cursor: pointer; }
+.cp-mx th:focus-visible, .cp-mx .cv:focus-visible, .cp-tl circle:focus-visible { outline: 2px solid var(--k-accent); outline-offset: -2px; }
+.cp-mx-wrap, .cp-tl { max-width: 100%; }
+.cp-mx td:first-child { max-width: 142px; overflow-wrap: anywhere; }
+.cp-info { color:var(--k-fg); border-left:2px solid var(--k-accent); padding:6px 12px; margin:8px 0; font-size:13px; }
+.cp-info:empty { display:none; }
+.cp-info a { color:var(--k-accent); }
+.cp-mx th:first-child { cursor:default; }
+.cp-leg { margin: 5px 0 8px; }
+.cp-mx-wrap { margin-top: 8px; }
+.cp-pb { overflow-wrap: anywhere; }
 /* ---------- 经营看板 · 主题切片 ---------- */
 .t-group { display: flex; flex-direction: column; gap: 12px; }
 .t-group + .t-group { margin-top: 10px; }
@@ -497,38 +485,6 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
 .fx-bud-in input { width: 110px; font: inherit; font-family: var(--mono); padding: 4px 8px; border: 1px solid var(--k-line); border-radius: 6px; background: var(--k-panel-2); color: var(--k-fg); }
 .fx-bud-in button { border: 1px solid var(--k-line); background: transparent; color: var(--k-muted); border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: 12px; }
 
-/* 假设视图 */
-.draft { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 10px; background: var(--k-mid-soft); color: var(--k-mid); }
-.h-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-.h-card { text-align: left; background: var(--k-panel); border: 1px solid var(--k-line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; min-width: 0; }
-.h-card:hover { border-color: var(--k-accent); }
-.h-card[aria-pressed="true"] { border-color: var(--k-accent); box-shadow: 0 0 0 1px var(--k-accent); }
-.h-id { font-family: var(--mono); font-size: 12px; color: var(--k-accent); font-weight: 600; }
-.h-name { font-size: 15px; font-weight: 600; color: var(--k-fg); line-height: 1.45; }
-.h-claim { font-size: 12px; color: var(--k-muted); line-height: 1.5; }
-.h-cnt { font-size: 12px; color: var(--k-muted); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.h-cnt b { font-family: var(--mono); font-size: 18px; color: var(--k-fg); }
-.h-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--k-track); }
-.h-bar span { display: block; height: 100%; }
-.h-bar .s1 { background: var(--k-pos); } .h-bar .s2 { background: var(--k-hi); } .h-bar .s3 { background: var(--k-bar-hi); }
-.h-latest { font-size: 12px; color: var(--k-fg); line-height: 1.55; }
-.h-sum { font-size: 12px; color: var(--note-ink); background: var(--note-bg); border-radius: 6px; padding: 6px 8px; line-height: 1.6; }
-.stance { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 10px; border: 1px solid currentColor; }
-.stance-支持 { color: var(--k-pos); } .stance-反对 { color: var(--k-hi); } .stance-中性 { color: var(--k-muted); }
-.hat { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.hat .main { background: var(--k-accent); color: var(--k-accent-ink); font-size: 12px; font-weight: 700; padding: 1px 10px; border-radius: 10px; }
-.hat .sec { font-size: 11px; color: var(--k-accent); border: 1px solid var(--k-accent); padding: 0 8px; border-radius: 10px; }
-.st-card { background: var(--k-panel); border: 1px solid var(--k-line); border-radius: 10px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.st-who { font-size: 13px; color: var(--k-muted); display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
-.st-who b { color: var(--k-fg); font-size: 14px; }
-.st-point { margin: 0; font-size: 15px; font-weight: 600; color: var(--k-fg); line-height: 1.6; }
-.st-q { margin: 0; font-size: 13px; color: var(--k-fg); }
-.st-q b { color: var(--k-accent); margin-right: 6px; }
-.st-int { margin: 0; font-size: 11.5px; color: var(--k-faint); }
-.st-raw { margin: 0; font-size: 13px; color: var(--k-muted); border-left: 2px solid var(--k-line); padding-left: 10px; }
-.st-raw .lb { font-size: 11px; font-weight: 700; margin-right: 6px; color: var(--k-muted); }
-.st-sug { margin: 0; font-size: 12px; color: var(--k-mid); }
-.st-list { display: flex; flex-direction: column; gap: 10px; }
 @media (max-width: 560px) {
   .td .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .td .kpi .vl { font-size: 19px; }
@@ -544,8 +500,6 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
 
 @media (max-width: 900px) {
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .leaders { grid-template-columns: minmax(0, 1fr); }
-  .l-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
   .m-body, .e-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
@@ -585,7 +539,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
 <main id="view-news" class="wrap news">
   <header class="top">
     <div>
-      <p class="eyebrow">每天早上 8 点前更新</p>
+      <p class="eyebrow">每日 07:00 截稿（北京时间）</p>
       <h1 id="title">每日科技简报</h1>
       <div class="stamp" id="stamp"></div>
     </div>
@@ -597,7 +551,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
   </header>
   <div class="empty" id="empty">
     <strong>正在读取简报…</strong>
-    <span>每天早上的简报会自动出现在这里，可用右上角的日期切换查看往期。</span>
+    <span>新一期发布后会显示在这里，可用右上角的日期切换查看往期。</span>
   </div>
   <section class="keys" id="keys" hidden>
     <h2>今日要点</h2>
@@ -606,7 +560,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
   <div class="board-grid" id="board" hidden>
     <aside class="rail">
       <nav id="nav" aria-label="板块"></nav>
-      <label class="toggle"><input type="checkbox" id="onlynotes"> 只看带财规Agent点评的</label>
+      <label class="toggle"><input type="checkbox" id="onlynotes"> 只看有AI点评的新闻</label>
     </aside>
     <div class="content">
       <div id="sectors" class="content"></div>
@@ -629,7 +583,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
   <div id="ck-body"></div>
   <button type="button" class="ck-float" id="ck-float" hidden>← 返回经营看板</button>
   <dialog id="fs" aria-labelledby="fs-title"><div class="fs-head"><div><h3 id="fs-title"></h3><div class="fs-sub" id="fs-sub"></div></div><button type="button" class="fs-close" id="fs-close">关闭</button></div><div class="fs-tabs" id="fs-tabs" role="tablist"></div><div class="fs-body" id="fs-body"></div></dialog>
-  <p class="k-foot" id="ck-foot">数据均来自公开报道和机构发布，每条注明来源和发布日期；以“推断：”开头的句子是基于公开信息的分析，并标注置信度；“财规Agent点评”由 AI 基于公开信息生成，仅供参考。</p>
+  <p class="k-foot" id="ck-foot">数据均来自公开报道和机构发布，每条注明来源和发布日期；以“推断：”开头的句子是基于公开信息的分析，并标注置信度；AI点评仅供参考。</p>
 </main>
 
 <script>
@@ -661,7 +615,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
   function md(d) { var m = /^\d{4}-(\d{2})-(\d{2})$/.exec(d || ""); return m ? Number(m[1]) + "/" + Number(m[2]) : (d || ""); }
   var WD = ["周日","周一","周二","周三","周四","周五","周六"];
   function parseD(d) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
-  function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function today() { return parseD(new Date(Date.now()+28800000).toISOString().slice(0,10)); }
   function daysTo(d) { var t = parseD(d); return t ? Math.round((t - today()) / 86400000) : null; }
   function tone(s) { s = String(s || ""); if (/^\+|增|升|高/.test(s) && !/^-/.test(s)) return "pos"; if (/^-|降|减|跌|低/.test(s)) return "neg"; return "neu"; }
 
@@ -674,14 +628,30 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
     $("empty").lastElementChild.textContent = body;
     $("keys").hidden = true; $("board").hidden = true; $("datenav").hidden = true;
   }
+  function appendReport(st, it) {
+    if (it.summary) String(it.summary).split(/\n+/).filter(Boolean).forEach(function (para) { st.appendChild(el("p", null, para)); });
+    if (it.table && arr(it.table.columns).length && arr(it.table.rows).length) {
+      var w = el("div", "tbl"), tb = el("table");
+      if (it.table.caption) tb.appendChild(el("caption", null, it.table.caption));
+      var th = el("thead"), hr = el("tr");
+      arr(it.table.columns).forEach(function (c) { hr.appendChild(el("th", null, String(c))); });
+      th.appendChild(hr); tb.appendChild(th);
+      var tbd = el("tbody");
+      arr(it.table.rows).forEach(function (r) { var tr = el("tr"); arr(r).forEach(function (c) { tr.appendChild(el("td", null, c == null ? "" : String(c))); }); tbd.appendChild(tr); });
+      tb.appendChild(tbd); w.appendChild(tb); st.appendChild(w);
+    }
+    if (it.comment) { var d = el("div", "ai"); d.appendChild(el("span", "ai-label", "AI点评")); d.appendChild(fillPoints(el("div", "note"), it.comment)); st.appendChild(d); }
+    var srcs = arr(it.sources).filter(function (x) { return x && safeUrl(x.url); });
+    if (srcs.length) { var row = el("div", "src"); row.appendChild(el("span", null, "来源")); srcs.forEach(function (x) { row.appendChild(link(x.name, x.url)); }); st.appendChild(row); }
+  }
   function renderNews() {
-    if (!briefs.length) { showEmpty("还没有简报", "下一期会在北京时间早上 8 点前自动写入。"); return; }
+    if (!briefs.length) { showEmpty("还没有简报", "每天北京时间 7 点开始整理前 24 小时的新闻。"); return; }
     var idx = briefs.findIndex(function (b) { return b.date === current; });
     if (idx < 0) { idx = 0; current = briefs[0].date; }
     var b = briefs[idx];
     $("empty").hidden = true; $("keys").hidden = false; $("board").hidden = false; $("datenav").hidden = false;
     $("title").textContent = "每日科技简报 · " + zhDate(b.date) + (b.weekday ? "（" + b.weekday + "）" : "");
-    $("stamp").textContent = (idx === 0 ? "最新一期" : "往期") + (b.updatedAt ? " · 更新于 " + b.updatedAt + " 北京时间" : "");
+    $("stamp").textContent = (idx === 0 ? (daysTo(b.date) < -1 ? "最近存档" : "最新一期") : "往期") + (b.updatedAt ? " · 更新于 " + b.updatedAt + " 北京时间" : "");
     var sel = $("dates");
     sel.replaceChildren.apply(sel, briefs.map(function (x) { var o = el("option", null, x.date + (x.weekday ? " " + x.weekday : "")); o.value = x.date; return o; }));
     sel.value = b.date;
@@ -693,7 +663,12 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
       var it = h && typeof h === "object" ? byTitle[h.item] : null;
       if (it && it.tag) li.appendChild(tagEl(it.tag));
       li.appendChild(el("span", null, text));
-      if (it && it.comment) { var d = el("details", "ai"); d.appendChild(el("summary", null, "财规Agent点评")); d.appendChild(fillPoints(el("div", "note"), it.comment)); li.appendChild(d); }
+      if (it && it.comment) {
+        var d = el("details", "ai");
+        d.appendChild(el("summary", null, "AI点评"));
+        d.appendChild(fillPoints(el("div", "note"), it.comment));
+        li.appendChild(d);
+      }
       return li;
     }));
     $("keys").hidden = !arr(b.highlights).length;
@@ -709,20 +684,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
       items.forEach(function (it) {
         var st = el("article", "story");
         var h3 = el("h3"); if (it.tag) h3.appendChild(tagEl(it.tag)); h3.appendChild(document.createTextNode(it.title || "")); st.appendChild(h3);
-        if (it.summary) st.appendChild(el("p", null, it.summary));
-        if (it.table && arr(it.table.columns).length && arr(it.table.rows).length) {
-          var w = el("div", "tbl"), tb = el("table");
-          if (it.table.caption) tb.appendChild(el("caption", null, it.table.caption));
-          var th = el("thead"), hr = el("tr");
-          arr(it.table.columns).forEach(function (c) { hr.appendChild(el("th", null, String(c))); });
-          th.appendChild(hr); tb.appendChild(th);
-          var tbd = el("tbody");
-          arr(it.table.rows).forEach(function (r) { var tr = el("tr"); arr(r).forEach(function (c) { tr.appendChild(el("td", null, c == null ? "" : String(c))); }); tbd.appendChild(tr); });
-          tb.appendChild(tbd); w.appendChild(tb); st.appendChild(w);
-        }
-        if (it.comment) { var d = el("div", "ai"); d.appendChild(el("span", "ai-label", "财规Agent点评")); d.appendChild(fillPoints(el("div", "note"), it.comment)); st.appendChild(d); }
-        var srcs = arr(it.sources).filter(function (x) { return x && safeUrl(x.url); });
-        if (srcs.length) { var row = el("div", "src"); row.appendChild(el("span", null, "来源")); srcs.forEach(function (x) { row.appendChild(link(x.name, x.url)); }); st.appendChild(row); }
+        appendReport(st, it);
         sec.appendChild(st);
       });
       box.appendChild(sec);
@@ -748,23 +710,12 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
   function load(name) { return fetch(name, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
 
   /* ================= 经营看板 ================= */
-  var D = null, zone = "home", mTab = "phone", eFilter = "全部", cFilter = "全部", leaderSel = null;
-  var follows = store("follows") || [], seen = store("seenQuotes") || {};
-  var ZONES = { leaders: "领袖发言", earnings: "财报速览", markets: "业务大盘", policy: "政策雷达", calendar: "经营日历" };
+  var D = null, zone = "home", mTab = "phone", eFilter = "全部", cFilter = "全部";
+  var ZONES = { earnings: "财报速览", markets: "业务大盘", policy: "政策雷达", calendar: "经营日历" };
 
   function fresh(o) { return !!(o && D && o.updatedOn && o.updatedOn === D.asOf); }
   function newTag(t) { return el("span", "tag-new", t || "今日更新"); }
   function marketFresh(m) { return arr(m && m.blocks).some(function (b) { return fresh(b) || arr(b.items).some(fresh); }); }
-  function isNew(dateStr) { if (!D) return false; var a = parseD(D.asOf), d = parseD(dateStr); return a && d && (a - d) / 86400000 <= 1; }
-  function qid(l, s, i) { return l.id + "|" + s.date + "|" + i; }
-  function unread(l) { return arr(l.statements).some(function (s, i) { return isNew(s.date) && !seen[qid(l, s, i)]; }); }
-  function initials(name) { return (name || "?").slice(0, 1); }
-  function avatar(l, big) {
-    var a = el("div", "av" + (arr(l.statements).some(function (s) { return isNew(s.date); }) ? " is-new" : ""), initials(l.name));
-    if (!big) a.title = l.name;
-    return a;
-  }
-
   function sectionHead(text) { var h = el("div", "k-label", text); return h; }
 
   /* ---- charts ---- */
@@ -858,6 +809,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
       var x = el("div", "kpi" + (k.hl ? " hl" : "") + (fresh(k) ? " is-fresh" : ""));
       var lb = el("span", "lb", k.label); if (fresh(k)) lb.appendChild(newTag()); x.appendChild(lb); x.appendChild(el("span", "vl", k.value));
       if (k.delta) x.appendChild(el("span", "dl " + (k.tone || "neu"), k.delta));
+      if (k.source) x.appendChild(srcRow([k.source]));
       w.appendChild(x);
     });
     return w;
@@ -866,7 +818,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
 
   /* ---- zones ---- */
   /* ---- 主题切片 ---- */
-  var TH = null, hSel = "ALL", fxPair = null, geoFilter = "全部";
+  var TH = null, fxPair = null, geoFilter = "全部";
   var DIR_CLS = { "改善": "good", "恶化": "bad", "持平": "flat" };
   function older(d) { var t = parseD(d); return t ? (today() - t) / 86400000 > 30 : false; }
   function srcLink(x) {
@@ -899,16 +851,6 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
     return b;
   }
   function fxCard(c) { return themeCard(c); }
-  function hypStrip() {
-    var H = TH.hypotheses, w = el("div", "base-row");
-    var b = el("button", "tile t-card"); b.type = "button"; b.style.width = "100%";
-    var top = el("div", "tile-top"); top.appendChild(el("span", "tile-name", "关键假设与领袖发言")); top.appendChild(el("span", "draft", H.draft ? "假设清单：草案" : "假设清单")); b.appendChild(top);
-    var bd = el("div", "tile-body"); bd.appendChild(el("p", "t-judg", "按关键假设整理企业家近期发言，看各方立场与分歧。"));
-    bd.appendChild(el("div", "tile-line", arr(H.items).map(function (h) { return h.id + " " + h.name; }).join(" · ")));
-    b.appendChild(bd); b.appendChild(el("div", "tile-foot", ""));
-    b.addEventListener("click", function () { go("leaders"); });
-    w.appendChild(b); return w;
-  }
   function renderHome(body) {
     if (!TH) { body.appendChild(el("p", "q-orig", "正在读取主题数据…")); return; }
     arr(TH.config).forEach(function (g) {
@@ -916,10 +858,10 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
       var grid = el("div", "t-grid");
       arr(g.themes).forEach(function (id) { var c = TH.cards[id]; if (c) grid.appendChild(id === "fx" ? fxCard(c) : themeCard(c)); });
       if (g.domain === "AI 与云" && CH && CH.card) grid.appendChild(chipsCard());
-      sec.appendChild(grid); body.appendChild(sec);
+      if (grid.childElementCount) { sec.appendChild(grid); body.appendChild(sec); }
     });
     var dg = el("section", "t-group"); dg.appendChild(el("h2", "t-dom", "数据底稿"));
-    dg.appendChild(el("p", "base-note", "以下内容每天早上随简报自动更新，供核对主题卡片背后的原始数据。"));
+    dg.appendChild(el("p", "base-note", "以下内容每天早上随简报核查，有新信息时更新，供核对主题卡片背后的原始数据。"));
     var row = el("div", "base-row");
     [["earnings", "财报速览"], ["calendar", "经营日历"], ["policy", "政策雷达"], ["markets", "业务大盘图表"]].forEach(function (x) {
       var bt = el("button", "crumb", x[1] + " →"); bt.type = "button"; bt.addEventListener("click", function () { go(x[0]); }); row.appendChild(bt);
@@ -996,9 +938,9 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
     body.appendChild(td);
   }
   function geoTimeline(c) {
-    var s = tsec("议题时间线", "已生效 / 征求意见 / 传闻");
+    var s = tsec("议题时间线", "按进展状态筛选");
     var cnt = {}; arr(c.timeline).forEach(function (x) { cnt[x.status] = (cnt[x.status] || 0) + 1; });
-    s.appendChild(chipBar(["全部", "已生效", "征求意见", "传闻"].map(function (x) { return x; }), geoFilter, function (x) { geoFilter = x; render(); }));
+    s.appendChild(chipBar(["全部"].concat(Object.keys(cnt)), geoFilter, function (x) { geoFilter = x; render(); }));
     var box = el("div", "tl");
     arr(c.timeline).filter(function (x) { return geoFilter === "全部" || x.status === geoFilter; }).forEach(function (x) {
       var r = el("div", "tl-row lv-" + (x.level || "低"));
@@ -1009,7 +951,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
       r.appendChild(srcRow(x.src)); box.appendChild(r);
     });
     s.appendChild(box);
-    s.appendChild(el("p", "base-note", "统计：已生效 " + (cnt["已生效"] || 0) + " · 征求意见 " + (cnt["征求意见"] || 0) + " · 传闻 " + (cnt["传闻"] || 0) + "。状态标准：正式发布或生效的为“已生效”；公开草案或立法程序中的为“征求意见”；仅媒体报道、官方未确认的为“传闻”。"));
+    s.appendChild(el("p", "base-note", "共 " + arr(c.timeline).length + " 条进展。提案及议员建议尚未生效，媒体报道以正式公告为准。"));
     return s;
   }
   function dailyRadar() {
@@ -1109,7 +1051,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
     var bi = el("div", "fx-bud-in"); bi.appendChild(el("span", null, "公司预算汇率（" + p.pair + "）："));
     var inp = el("input"); inp.type = "number"; inp.step = "0.0001"; inp.placeholder = "待财经填写"; inp.value = bud || ""; bi.appendChild(inp);
     var sv = el("button", null, "应用"); sv.type = "button"; sv.addEventListener("click", function () { var loc = store("fxBudget") || {}; loc[p.pair] = inp.value === "" ? null : Number(inp.value); store("fxBudget", loc); render(); }); bi.appendChild(sv);
-    bi.appendChild(el("span", "base-note", "此处填写只保存在你的浏览器；正式数值请写入数据文件 themes.json 的 cards.fx.budget，所有人可见。"));
+    bi.appendChild(el("span", "base-note", "输入值仅保存在本机浏览器，不会上传或分享。"));
     fs.appendChild(bi); td.appendChild(fs);
     var dm = tsec("当日主要影响因素", c.dayMove && c.dayMove.src && c.dayMove.src[0] ? c.dayMove.src[0].date : "");
     if (c.dayMove) {
@@ -1143,84 +1085,6 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
     if (c.notFound) { var nf = tsec("未找到可靠数据的项目"); nf.appendChild(el("p", "td-note", c.notFound)); td.appendChild(nf); }
     body.appendChild(td);
   }
-
-  /* ---- 关键假设 · 领袖发言 ---- */
-  function flatStatements() {
-    var H = (TH && TH.hypotheses) || { tags: {} }, all = [];
-    arr(D && D.leaders).forEach(function (l) { arr(l.statements).forEach(function (s) { var k = l.id + "|" + s.date + "|" + String(s.quote || "").slice(0, 12); all.push({ l: l, s: s, t: (H.tags || {})[k] || null }); }); });
-    all.sort(function (a, b) { return a.s.date < b.s.date ? 1 : a.s.date > b.s.date ? -1 : 0; });
-    return all;
-  }
-  function stanceOf(x, hid) { if (!x.t) return null; var m = x.t.stances || {}; return m[hid] || (x.t.main === hid ? x.t.stance : null); }
-  function renderLeaders(body) {
-    if (!TH || !TH.hypotheses) { body.appendChild(el("p", "q-orig", "正在读取假设清单…")); return; }
-    var H = TH.hypotheses, all = flatStatements(), since = new Date(today() - 30 * 86400000), HM = {};
-    arr(H.items).forEach(function (h) { HM[h.id] = h; });
-    var bar = el("div", "td-line"); if (H.draft) bar.appendChild(el("span", "draft", "假设清单：草案")); bar.appendChild(el("span", "td-note", "立场是相对于假设陈述而言：“支持”= 支持该陈述。主假设标在“帽子”最前。")); body.appendChild(bar);
-    var grid = el("div", "h-grid"); grid.style.margin = "12px 0";
-    arr(H.items).forEach(function (h) {
-      var rel = all.filter(function (x) { return x.t && arr(x.t.hyps).indexOf(h.id) >= 0; });
-      var r30 = rel.filter(function (x) { var d = parseD(x.s.date); return d && d >= since; });
-      var n = { "支持": 0, "反对": 0, "中性": 0 }; r30.forEach(function (x) { var st = stanceOf(x, h.id) || "中性"; n[st] = (n[st] || 0) + 1; });
-      var b = el("button", "h-card"); b.type = "button"; b.setAttribute("aria-pressed", String(hSel === h.id));
-      b.appendChild(el("span", "h-id", h.id)); b.appendChild(el("span", "h-name", h.name + (h.desc ? "：" + h.desc : ""))); b.appendChild(el("span", "h-claim", "假设陈述：" + h.claim));
-      var cn = el("div", "h-cnt"), bb = el("b", null, String(r30.length)); cn.appendChild(bb); cn.appendChild(document.createTextNode("条近30天发言 · 支持 " + n["支持"] + " / 反对 " + n["反对"] + " / 中性 " + n["中性"])); b.appendChild(cn);
-      if (r30.length) { var hb = el("div", "h-bar"); [["s1", "支持"], ["s2", "反对"], ["s3", "中性"]].forEach(function (q) { var sp = el("span", q[0]); sp.style.width = (n[q[1]] / r30.length * 100) + "%"; hb.appendChild(sp); }); b.appendChild(hb); }
-      var lt = rel[0]; b.appendChild(el("span", "h-latest", lt ? "最新：" + lt.l.name + "（" + md(lt.s.date) + "）" + (lt.t.point || lt.s.quote) : "最新：近期无相关发言"));
-      if (h.summary) b.appendChild(el("span", "h-sum", h.summary + (h.confidence ? "（置信度 " + h.confidence + "）" : "")));
-      b.addEventListener("click", function () { hSel = h.id; render(); });
-      grid.appendChild(b);
-    });
-    body.appendChild(grid);
-    var opts = ["ALL"].concat(arr(H.items).map(function (h) { return h.id; })).concat(["UNC"]);
-    var lab = function (x) { return x === "ALL" ? "全部" : x === "UNC" ? "未归类" : x + " " + HM[x].name; };
-    var cb = el("div", "chips"); opts.forEach(function (x) { var b = el("button", null, lab(x)); b.type = "button"; b.setAttribute("aria-pressed", String(x === hSel)); b.addEventListener("click", function () { hSel = x; render(); }); cb.appendChild(b); }); body.appendChild(cb);
-    var list = all.filter(function (x) { if (hSel === "ALL") return true; if (hSel === "UNC") return !x.t || !arr(x.t.hyps).length; return x.t && arr(x.t.hyps).indexOf(hSel) >= 0; });
-    var box = el("div", "st-list"); box.style.marginTop = "12px";
-    if (hSel === "UNC" && H.suggest) box.appendChild(el("p", "st-sug", H.suggest));
-    list.forEach(function (x) { box.appendChild(stCard(x, HM, hSel)); });
-    if (!list.length) box.appendChild(el("p", "q-orig", "暂无相关发言。"));
-    body.appendChild(box);
-  }
-  function stCard(x, HM, cur) {
-    var s = x.s, l = x.l, t = x.t, c = el("article", "st-card");
-    var hat = el("div", "hat");
-    if (t && arr(t.hyps).length) {
-      t.hyps.forEach(function (hid, i) { hat.appendChild(el("span", i === 0 ? "main" : "sec", hid + " " + (HM[hid] ? HM[hid].name : ""))); });
-      var focus = cur && cur !== "ALL" && cur !== "UNC" ? cur : t.main, st = stanceOf(x, focus);
-      if (st) hat.appendChild(el("span", "stance stance-" + st, st + (focus !== t.main ? "（对" + focus + "）" : "")));
-    } else hat.appendChild(el("span", "sec", t ? "未归类" : "未归类 · 新发言待归类"));
-    if (isNew(s.date)) hat.appendChild(el("span", "chip new", "今日"));
-    c.appendChild(hat);
-    var who = el("div", "st-who"); who.appendChild(el("b", null, l.name)); who.appendChild(el("span", null, l.title || "")); who.appendChild(el("span", "mono", s.date)); c.appendChild(who);
-    c.appendChild(el("p", "st-point", (t && t.point) || s.quote));
-    if (t && t.question && t.question !== "无") { var q = el("p", "st-q"); q.appendChild(el("b", null, "引出的问题")); q.appendChild(document.createTextNode(t.question)); c.appendChild(q); }
-    var it = (TH.hypotheses.interest || {})[l.id]; if (it) c.appendChild(el("p", "st-int", "利益相关提示：" + it + "，请权衡其立场。"));
-    var raw = el("p", "st-raw"); raw.appendChild(el("span", "lb", s.direct ? "原话" : "转述"));
-    raw.appendChild(document.createTextNode(s.direct ? "“" + s.quote + "”" : s.quote));
-    if (s.direct && s.original && s.original !== s.quote) { raw.appendChild(el("br")); raw.appendChild(el("span", "q-orig", s.original)); }
-    raw.appendChild(el("br")); raw.appendChild(el("span", "base-note", s.context || ""));
-    c.appendChild(raw);
-    if (t && t.suggest && !arr(t.hyps).length) c.appendChild(el("p", "st-sug", t.suggest));
-    if (s.ai) { var d = el("details", "k-ai"); d.appendChild(el("summary", null, "财规Agent点评")); d.appendChild(fillPoints(el("div", "pts"), s.ai)); c.appendChild(d); }
-    var sr = el("div", "k-src"); sr.appendChild(document.createTextNode("来源 ")); sr.appendChild(link(s.source && s.source.name, s.source && s.source.url)); c.appendChild(sr);
-    return c;
-  }
-
-  function spark(pts) {
-    var W = 260, H = 46, v = pts.filter(function (p) { return p.y != null; });
-    var s = svgEl("svg", { viewBox: "0 0 " + W + " " + H, "aria-hidden": "true" }); s.style.maxWidth = "260px";
-    if (v.length < 2) return s;
-    var lo = Math.min.apply(null, v.map(function (p) { return p.y; })) - 1, hi = Math.max.apply(null, v.map(function (p) { return p.y; })) + 1;
-    var xs = function (i) { return 4 + (W - 8) * i / (pts.length - 1); }, ys = function (y) { return 4 + (H - 8) * (1 - (y - lo) / (hi - lo)); };
-    var d = ""; pts.forEach(function (p, i) { if (p.y == null) return; d += (d ? "L" : "M") + xs(i) + "," + ys(p.y); });
-    s.appendChild(svgEl("path", { d: d, class: "g-line" }));
-    var lastI = pts.length - 1; while (lastI > 0 && pts[lastI].y == null) lastI--;
-    s.appendChild(svgEl("circle", { cx: xs(lastI), cy: ys(pts[lastI].y), r: 4, class: "g-pt" }));
-    return s;
-  }
-
-  function markSeen(l) { var ch = false; arr(l.statements).forEach(function (s, i) { var k = qid(l, s, i); if (!seen[k]) { seen[k] = 1; ch = true; } }); if (ch) store("seenQuotes", seen); }
 
   var BIZ = ["全部", "计算与云", "终端", "联接", "汽车", "能源", "芯片半导体"];
   function chipBar(list, cur, onPick) {
@@ -1314,7 +1178,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
         var n = daysTo(c.date), d = parseD(c.date), r = el("div", "c-row" + (n < 0 ? " past" : ""));
         var dd = el("span", "d", md(c.date)); dd.appendChild(el("small", null, WD[d.getDay()])); r.appendChild(dd);
         r.appendChild(el("span", "cd", n === 0 ? "今天" : n < 0 ? "已过" : n + "天后"));
-        var t = el("span", "t", c.title); if (fresh(c)) t.appendChild(newTag("今日新增")); t.appendChild(el("small", null, c.biz + (c.confirmed === false ? " · 预计" : ""))); r.appendChild(t);
+        var t = el("span", "t", c.title); if (fresh(c)) t.appendChild(newTag("今日新增")); t.appendChild(el("small", null, c.biz + (c.confirmed === false ? " · 预计" : ""))); if (c.source) t.appendChild(srcRow([c.source])); r.appendChild(t);
         r.appendChild(el("span", "chip ty-" + c.type, c.type));
         w.appendChild(r);
       });
@@ -1325,7 +1189,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
   }
 
   /* ---- AI 芯片自研追踪 ---- */
-  var CH = null, chF = { reg: "全部", typ: "全部", role: "全部" }, chSort = null;
+  var CH = null, chipsLoaded = false, chF = { reg: "全部", typ: "全部", role: "全部" }, chSort = null;
   var GRADE = { A: "A 已证实", B: "B 权威报道", C: "C 传闻" };
   var CP_COLS = [
     ["route", "路线类型"], ["role", "定位"], ["latest", "最新一代产品"], ["process", "制程/代工"], ["hbm", "HBM/显存"], ["compute", "算力（注明精度）"],
@@ -1344,7 +1208,20 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
     var sr = chSrc(f); sr.appendChild(el("span", "s-date mono", "核实 " + (f.verified || "—"))); li.appendChild(sr);
     return li;
   }
-  function vType(v) { return /GPU/.test(v.route || "") ? "GPU" : "ASIC"; }
+  function matchesType(v) {
+    if (chF.typ === "全部") return true;
+    var route = v.route || "";
+    return route.includes(chF.typ) || (chF.typ === "ASIC" && /^(NPU|TPU)$/.test(route));
+  }
+  function cpActivate(n, fn) {
+    n.setAttribute("tabindex","0");
+    n.addEventListener("click",fn);
+    n.addEventListener("keydown",function(e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+  }
+  function cpShow(info, str, src) {
+    info.textContent = str;
+    if (src && safeUrl(src.url)) { info.appendChild(document.createTextNode(" · ")); info.appendChild(link("查看来源", src.url)); }
+  }
   function vCell(v, key) {
     if (key === "route") return [{ v: v.route, plain: true }];
     if (key === "role") return [{ v: v.role + " · " + v.model, plain: true }];
@@ -1353,19 +1230,25 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
   function cpText(v, key) { var c = vCell(v, key); return c.length ? c.map(function (f) { return f.v; }).join(" ") : "￿"; }
   function cpMatrix() {
     var vs = arr(CH.vendors).filter(function (v) {
-      return (chF.reg === "全部" || v.region === chF.reg) && (chF.typ === "全部" || vType(v) === chF.typ) && (chF.role === "全部" || (v.role || "").indexOf(chF.role) >= 0);
+      return (chF.reg === "全部" || v.region === chF.reg) && matchesType(v) && (chF.role === "全部" || (v.role || "").indexOf(chF.role) >= 0);
     });
     if (chSort) vs = vs.slice().sort(function (a, b) { var x = cpText(a, chSort.k), y = cpText(b, chSort.k); return (x < y ? -1 : x > y ? 1 : 0) * chSort.d; });
     var box = el("div");
+    var info = el("div", "cp-info"); info.setAttribute("aria-live","polite");
+    function redraw() {
+      var next = cpMatrix(), sc = next.querySelector(".cp-mx-wrap"), x = wrap.scrollLeft;
+      box.replaceWith(next); sc.scrollLeft = x;
+    }
     var fl = el("div", "cp-filters");
     [["地区", "reg", ["全部", "国内", "海外"]], ["路线", "typ", ["全部", "GPU", "ASIC"]], ["定位", "role", ["全部", "训练", "推理"]]].forEach(function (g) {
-      var w = el("div", "fl"); w.appendChild(el("span", null, g[0])); w.appendChild(chipBar(g[2], chF[g[1]], function (x) { chF[g[1]] = x; render(); })); fl.appendChild(w);
+      var w = el("div", "fl"); w.appendChild(el("span", null, g[0])); w.appendChild(chipBar(g[2], chF[g[1]], function (x) { chF[g[1]] = x; redraw(); })); fl.appendChild(w);
     });
-    box.appendChild(fl);
+    fl.appendChild(el("span", "base-note", "共 " + vs.length + " 家"));
+    box.appendChild(fl); box.appendChild(info);
     var wrap = el("div", "cp-mx-wrap"), t = el("table", "cp-mx"), hr = el("tr"), th0 = el("th", null, "厂商"); hr.appendChild(th0);
     CP_COLS.forEach(function (c) {
       var th = el("th", chSort && chSort.k === c[0] ? "on" : null, c[1]); if (chSort && chSort.k === c[0]) th.setAttribute("data-d", chSort.d > 0 ? "▲" : "▼");
-      th.addEventListener("click", function () { chSort = chSort && chSort.k === c[0] ? { k: c[0], d: -chSort.d } : { k: c[0], d: 1 }; render(); }); hr.appendChild(th);
+      th.setAttribute("aria-sort",chSort && chSort.k===c[0] ? (chSort.d>0?"ascending":"descending"):"none"); cpActivate(th, function () { chSort = chSort && chSort.k === c[0] ? { k: c[0], d: -chSort.d } : { k: c[0], d: 1 }; redraw(); }); hr.appendChild(th);
     });
     var hd = el("thead"); hd.appendChild(hr); t.appendChild(hd);
     var tb = el("tbody");
@@ -1376,7 +1259,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
         if (!cs.length) td.appendChild(el("span", "nd", "未披露"));
         cs.forEach(function (f) {
           var d = el("div", "cv"); d.appendChild(document.createTextNode(f.v || ""));
-          if (!f.plain) { if (f.kind && f.kind !== "事实") d.appendChild(el("span", "kd", f.kind)); d.appendChild(document.createTextNode(" ")); d.appendChild(gradeTag(f.grade)); d.title = factTitle(f); }
+          if (!f.plain) { if (f.kind && f.kind !== "事实") d.appendChild(el("span", "kd", f.kind)); d.appendChild(document.createTextNode(" ")); d.appendChild(gradeTag(f.grade)); d.title = factTitle(f); cpActivate(d,function(){cpShow(info,v.name + " · " + c[1] + " · " + d.title,f.src);}); }
           td.appendChild(d);
         });
         tr.appendChild(td);
@@ -1384,7 +1267,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
       tb.appendChild(tr);
     });
     t.appendChild(tb); wrap.appendChild(t); box.appendChild(wrap);
-    box.appendChild(el("p", "base-note", "空格显示“未披露”＝公开渠道未检索到；C 级传闻不进入本表。悬停单元格可看来源、等级和核实日期。算力列不同精度、稠密/稀疏口径不可直接比较。"));
+    box.appendChild(el("p", "base-note", "空格显示“未披露”＝公开渠道未检索到；C 级传闻不进入本表。点击或悬停单元格可看来源、等级和核实日期。算力列不同精度、稠密/稀疏口径不可直接比较。"));
     return box;
   }
   function cpDate(d) {
@@ -1400,7 +1283,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
     if (!all.length) return el("p", "base-note", "暂无路线图数据。");
     var t0 = Math.min.apply(null, all), t1 = Math.max.apply(null, all), y0 = new Date(t0).getFullYear(), y1 = new Date(t1).getFullYear();
     t0 = new Date(y0, 0, 1).getTime(); t1 = new Date(y1 + 1, 0, 1).getTime();
-    var LW = 104, PW = Math.max(760, (y1 - y0 + 1) * 260), LH = 34, T = 26, W = LW + PW + 16, H = T + LH * vs.length + 8;
+    var LW = 156, PW = Math.max(760, (y1 - y0 + 1) * 260), LH = 34, T = 26, W = LW + PW + 16, H = T + LH * vs.length + 8;
     var xs = function (t) { return LW + PW * (t - t0) / (t1 - t0); };
     var s = svgEl("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img", "aria-label": "产品路线图时间线" });
     for (var y = y0; y <= y1 + 1; y++) {
@@ -1408,26 +1291,32 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
       if (y <= y1) s.appendChild(svgEl("text", { x: gx + 6, y: 16, class: "g-axis" }, String(y)));
     }
     var nowX = xs(Date.now()); if (nowX > LW && nowX < LW + PW) s.appendChild(svgEl("line", { x1: nowX, x2: nowX, y1: T - 6, y2: H - 4, class: "fx-today" }));
+    var info = el("div","cp-info"); info.setAttribute("aria-live","polite");
     var COL = { "发布": "var(--k-accent)", "流片": "var(--k-mid)", "量产": "var(--k-pos)", "交付": "var(--k-hi)" };
     vs.forEach(function (v, i) {
       var cy = T + LH * i + LH / 2;
       s.appendChild(svgEl("line", { x1: LW, x2: LW + PW, y1: cy, y2: cy, class: "g-grid" }));
-      s.appendChild(svgEl("text", { x: 4, y: cy + 4, class: "g-val", style: "font-size:12px" }, v.name));
-      arr(v.roadmap).filter(inR).forEach(function (e, j) {
+      s.appendChild(svgEl("text", { x: 4, y: cy + 4, class: "g-val", style: "font-size:12px" }, v.name.length > 18 ? v.name.slice(0,17) + "…" : v.name));
+      var occupied = [];
+      arr(v.roadmap).filter(inR).slice().sort(function(a,b) {return cpDate(a.date)-cpDate(b.date);}).forEach(function (e, j, events) {
         var t = cpDate(e.date);
         var x = xs(t), c = COL[e.type] || "var(--k-faint)", hollow = !!e.planned || e.grade === "C", dash = e.grade === "C";
-        var dy = (j % 2 ? 7 : -7) * 0.0;
+        var close = events.some(function(other) {return other !== e && Math.abs(xs(cpDate(other.date)) - x) < 15;});
+        var dy = close ? (occupied.some(function(px){return Math.abs(px-x)<15;}) ? 7 : -7) : 0;
+        if (dy < 0) occupied.push(x);
         var m = svgEl("circle", { cx: x, cy: cy + dy, r: 6, fill: hollow ? "var(--k-panel)" : c, stroke: c, "stroke-width": 2, "stroke-dasharray": dash ? "2 2" : "none", opacity: e.grade === "C" ? .6 : 1 });
         m.appendChild(svgEl("title", {}, e.date + (/^\d{4}(-[QH]?\d{1,2})?$/.test(e.date) ? "（时间为大致区间）" : "") + " " + e.type + (e.planned ? "（规划/宣称）" : "") + "｜" + e.text + "｜" + (GRADE[e.grade] || "") + (e.src ? "｜" + e.src.name : "")));
+        m.setAttribute("aria-label",v.name + " · " + m.textContent);
+        cpActivate(m,function(){cpShow(info,v.name + " · " + m.textContent,e.src);});
         s.appendChild(m);
       });
     });
     var box = el("div"), leg = el("div", "cp-leg");
     ["发布", "流片", "量产", "交付"].forEach(function (k) { var sp = el("span", null, "● " + k); sp.style.color = COL[k]; leg.appendChild(sp); });
     leg.appendChild(el("span", null, "实心＝已发生　空心＝规划/宣称　虚线空心＝C 级传闻　竖虚线＝今天"));
-    box.appendChild(leg);
+    box.appendChild(leg); box.appendChild(info);
     var w = el("div", "cp-tl"); w.appendChild(s); box.appendChild(w);
-    box.appendChild(el("p", "base-note", "图中只画 2024—2028 年；只有年份或季度的节点按区间中点标注；悬停圆点查看事件、等级和来源；全部节点见下方厂商档案“路线图节点”。"));
+    box.appendChild(el("p", "base-note", "图中只画 2024—2028 年；只有年份或季度的节点按区间中点标注；点击或悬停圆点查看事件、等级和来源；全部节点见下方厂商档案“路线图节点”。"));
     return box;
   }
   var DIMS = [["invest", "1 投入"], ["people", "2 人力"], ["product", "3 产品与路线图"], ["milestone", "4 研发与量产里程碑"], ["shipment", "5 出货与商业化"], ["supply", "6 供应链与外部约束"]];
@@ -1451,7 +1340,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
       }); sr.appendChild(ur);
     }
     b.appendChild(sr);
-    var s7 = el("div"); s7.appendChild(el("h4", null, "7 近 90 天动态"));
+    var s7 = el("div"); s7.appendChild(el("h4", null, "7 近 90 天动态（截至 " + CH.asOf + "）"));
     if (!arr(v.news90).length) s7.appendChild(el("p", "ne", "近 90 天未检索到重要公开事件")); else {
       var u7 = el("ul"); arr(v.news90).forEach(function (n) {
         var li = el("li", n.grade === "C" ? "rumor" : null); if (n.grade === "C") li.appendChild(el("span", "rumor-tag", "传闻"));
@@ -1489,16 +1378,16 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
       u2.appendChild(li);
     });
     s2.appendChild(u2);
-    if (S.ai) { var ai = el("details", "k-ai"); ai.open = true; ai.appendChild(el("summary", null, "财规Agent点评")); ai.appendChild(fillPoints(el("div", "pts"), S.ai)); s2.appendChild(ai); }
+    if (S.ai) { var ai = el("details", "k-ai"); ai.open = true; ai.appendChild(el("summary", null, "AI点评")); ai.appendChild(fillPoints(el("div", "pts"), S.ai)); s2.appendChild(ai); }
     td.appendChild(s2);
-    var s3 = tsec("下一步观察信号", "未来 1–3 个月内会验证或推翻判断的事件");
+    var s3 = tsec("下一步观察信号", "以本期数据截止日为准");
     arr(S.signals).forEach(function (x) {
       var r = el("div", "sig"), wh = el("span", "when", x.when || ""), n = daysTo(x.when);
       if (n != null) wh.appendChild(el("small", null, n === 0 ? "今天" : n < 0 ? "已过" : n + "天后"));
       r.appendChild(wh); r.appendChild(el("span", "what", x.what)); if (x.why) r.appendChild(el("span", "why", x.why)); s3.appendChild(r);
     });
     td.appendChild(s3);
-    var s4 = tsec("对比矩阵", "可筛选、点列头排序；悬停单元格看来源"); s4.appendChild(cpMatrix()); td.appendChild(s4);
+    var s4 = tsec("对比矩阵", "可筛选、点列头排序；点击单元格看来源"); s4.appendChild(cpMatrix()); td.appendChild(s4);
     var s5 = tsec("产品路线图时间线", "每家一条泳道"); s5.appendChild(cpTimeline()); td.appendChild(s5);
     var s6 = tsec("厂商档案", "点开查看七个维度"), g1 = {};
     arr(CH.vendors).forEach(function (v) { (g1[v.group] = g1[v.group] || []).push(v); });
@@ -1513,15 +1402,18 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
     var body = $("ck-body"); body.replaceChildren();
     var parts = zone.split("-"), z = parts[0], sub = parts.slice(1).join("-");
     $("ck-back").hidden = z === "home"; $("ck-float").hidden = z === "home";
+    if (z === "chips" && chipsLoaded && !CH) {
+      $("ck-title").textContent = "AI 芯片自研追踪"; $("ck-sub").textContent = "";
+      body.appendChild(el("p","base-note","暂时无法读取芯片数据，请刷新重试。")); return;
+    }
     var needD = z !== "home" && z !== "theme" && z !== "chips";
-    if ((needD && !D) || (z === "theme" && !TH) || (z === "chips" && !CH) || (z === "home" && !TH && !D)) { $("ck-sub").textContent = "正在读取数据…（如长时间没有内容，请刷新页面）"; return; }
-    $("ck-title").textContent = z === "home" ? "经营看板" : z === "theme" ? ((TH.cards[sub] || {}).name || "主题") : z === "leaders" ? "关键假设 · 领袖发言" : z === "chips" ? "AI 芯片自研追踪" : ZONES[z] || "经营看板";
-    var st = []; if (TH) st.push("主题切片截至 " + TH.asOf); if (CH && z === "chips") st.push("AI 芯片追踪截至 " + CH.asOf); if (D) st.push("每日数据更新于 " + (D.updatedAt || D.asOf) + " 北京时间");
+    if ((needD && !D) || (z === "chips" && !CH) || (z === "theme" && !TH) || (z === "home" && !TH && !D)) { $("ck-sub").textContent = "正在读取数据…（如长时间没有内容，请刷新页面）"; return; }
+    $("ck-title").textContent = z === "home" ? "经营看板" : z === "theme" ? ((TH.cards[sub] || {}).name || "主题") : z === "chips" ? "AI 芯片自研追踪" : ZONES[z] || "经营看板";
+    var st = []; if (z === "chips") st.push("AI 芯片追踪截至 " + CH.asOf); else if (TH) st.push("主题核查日期 " + TH.asOf); if (D && z !== "chips") st.push("每日数据更新于 " + (D.updatedAt || D.asOf) + " 北京时间");
     $("ck-sub").textContent = st.join(" · ");
     if (z === "home") renderHome(body);
     else if (z === "theme") { var c = TH.cards[sub]; if (!c) { zone = "home"; renderHome(body); return; } if (sub === "fx") renderFx(body, c); else renderTheme(body, c); }
     else if (z === "chips") renderChips(body);
-    else if (z === "leaders") renderLeaders(body);
     else if (z === "earnings") renderEarnings(body);
     else if (z === "markets") { if (sub) mTab = sub; renderMarkets(body); }
     else if (z === "policy") renderPolicy(body);
@@ -1545,19 +1437,18 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 
 
   var h = location.hash.slice(1);
   if (/^\d{4}-\d{2}-\d{2}$/.test(h)) { current = h; followLatest = false; showView("news"); }
-  else if (h === "board") { zone = "home"; showView("board"); }
-  else if (/^(leaders|earnings|markets|policy|calendar|theme|chips)(-[a-z0-9]+)?$/.test(h)) { zone = h; showView("board"); }
+  else if (h === "board" || h === "leaders" || h === "theme-ict6g") { zone = "home"; showView("board"); if(h !== "board") setHash("board"); }
+  else if (/^(chips|earnings|markets|policy|calendar|theme)(-[a-z0-9]+)?$/.test(h)) { zone = h; showView("board"); }
   else showView("news");
 
   Promise.all([load("latest.json"), load("history.json")]).then(function (r) {
     r.forEach(function (d) { if (d) mergeNews(Array.isArray(d) ? d : [d]); });
     if (!briefs.length) showEmpty("暂时读不到简报", "请刷新页面重试。");
   });
-  load("dashboard.json").then(function (d) { D = d; render(); });
-  load("themes.json").then(function (t) { TH = t; render(); });
-  load("chips.json").then(function (c) { CH = c; render(); });
+  load("dashboard.json").then(function (d) { D = d; if (zone !== "chips") render(); });
+  load("themes.json").then(function (t) { TH = t; if (zone !== "chips") render(); });
+  load("chips.json").then(function (c) { CH = c; chipsLoaded = true; if (zone === "chips" || zone === "home") render(); });
 })();
 </script>
 
-</body>
-</html>
+</body></html>
