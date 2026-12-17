@@ -1,9 +1,9 @@
 {
- "asOf": "2026-12-16",
- "updatedAt": "2026-12-17 07:13",
+ "asOf": "2026-12-17",
+ "updatedAt": "2026-12-18 07:07",
  "card": {
   "name": "AI 芯片自研追踪",
-  "judgment": "国产卡从送样到集群交付，进度分化",
+  "judgment": "国产卡共用推理工具，集群效率决定替代空间",
   "keyNumbers": [
    {
     "label": "国内加速卡份额 昇腾",
@@ -24,6 +24,39 @@
  },
  "summary": {
   "changes": [
+   {
+    "text": "EvoInf完成昇腾、沐曦、海光、摩尔线程适配。GLM-5.3-Flash单并发实测提速2.2至4.2倍，未提供跨平台排名。",
+    "grade": "B",
+    "srcs": [
+     {
+      "name": "新京报",
+      "url": "https://www.bjnews.com.cn/detail/1797507071129782.html",
+      "date": "2026-12-17"
+     }
+    ]
+   },
+   {
+    "text": "IREN交付使用B300的托管集群，未披露卡数。",
+    "grade": "A",
+    "srcs": [
+     {
+      "name": "IREN",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423402/0/en/iren-brings-first-managed-services-capacity-online-at-mackenzie-delivering-its-first-managed-kubernetes-deployment.html",
+      "date": "2026-12-17"
+     }
+    ]
+   },
+   {
+    "text": "美国参院银行委员会拟要求英伟达董事长、总法律顾问等作证，尚未据此确认新的供货变化。",
+    "grade": "B",
+    "srcs": [
+     {
+      "name": "路透社",
+      "url": "https://www.reuters.com/business/us-senate-panel-seek-testimony-nvidia-board-chair-directors-aide-says-2026-12-17/",
+      "date": "2026-12-17"
+     }
+    ]
+   },
    {
     "text": "据路透社，SpaceX与博通拟合作开发AI芯片，生产时间未定。项目不计入特斯拉出货。",
     "grade": "B",
@@ -137,6 +170,11 @@
   ],
   "judgments": [
    {
+    "text": "推断：国产平台共享工具后，客户更容易横向比较，但单路测试不能决定采购份额。",
+    "basis": "四个平台同步适配，发布方只披露单并发提速区间。",
+    "confidence": "中"
+   },
+   {
     "text": "推断：短期竞争更取决于集群能否稳定运行。",
     "basis": "海光开始送样，摩尔线程已交付并点亮单集群2万卡。两者均缺同负载的长期利用率。",
     "confidence": "中"
@@ -147,8 +185,13 @@
     "confidence": "中"
    }
   ],
-  "ai": "1. 我司昇腾评估客户转单空间，要先区分送样、上架和持续运行。只有适配完成且训练任务能稳定跑完，客户才有理由把下一批采购转给新平台。\n2. 云厂商更容易先把高频、相对固定的推理任务转到自研芯片。若通用卡留下的是低频、多变的任务，利用率可能下降，单位有效产出的成本反而会上升。",
+  "ai": "1. 昇腾、沐曦、海光和摩尔线程共享推理优化工具，客户验证新平台的工作量可能减少。我司需在同一模型、相同精度和时延要求下，比较高并发任务每万元的产出。\n2. 模型厂若因远程算力受限而调整训练计划，迁移还取决于大规模集群稳定性。单路推理提速无法证明分布式训练能如期完成。",
   "signals": [
+   {
+    "what": "四个平台同负载并发测试",
+    "when": "未官宣",
+    "why": "核对单路加速能否转化为单位成本下降。"
+   },
    {
     "what": "真武V900量产与超节点商用",
     "when": "2027年一、二季度（公司计划）",
@@ -268,7 +311,7 @@
   "C 级传闻只出现在厂商档案备注中，不进入对比矩阵。",
   "同一字段有冲突说法时并列展示（如昆仑芯百度持股57.67%与59.45%、燧原S60出货16万与7万、MI455X带宽23.3与19.6TB/s），不作裁定。",
   "IDC 份额数据取自媒体转引，未取得IDC原报告；研发人员趋势图因多数厂商公开数据不足两个年度口径，暂未绘制。",
-  "寒武纪、壁仞、昆仑芯、字节、腾讯、英特尔及Meta未核实到可替换原值的同口径增量。未取得更新的国内份额及年度研发数据。未获确认的过往目标不视为达产。"
+  "12月17日新增适配、B300交付及出口监督信息。未核实其他厂商有可替换原值的同口径增量。国内出货份额和年度研发图表沿用原统计期间。"
  ],
  "vendors": [
   {
@@ -673,6 +716,19 @@
    "partners": "代工/HBM/设计服务均未披露;中科曙光为主要客户及关联方(A/B)",
    "facts": [
     {
+     "dim": "milestone",
+     "k": "开源推理适配",
+     "v": "海光信息 DCU与昇腾等平台同步完成EvoInf适配，未披露各平台独立高并发成绩。",
+     "kind": "事实",
+     "grade": "B",
+     "src": {
+      "name": "新京报",
+      "url": "https://www.bjnews.com.cn/detail/1797507071129782.html",
+      "date": "2026-12-17"
+     },
+     "verified": "2026-12-18"
+    },
+    {
      "dim": "product",
      "k": "深算四号",
      "v": "海光发布深算四号，288GB显存、带宽7.2TB/s，已向部分客户和伙伴送工程样片，尚不能据此确认批量出货。",
@@ -985,6 +1041,16 @@
    ],
    "news90": [
     {
+     "date": "2026-12-17",
+     "text": "海光信息 DCU与昇腾等平台同步完成EvoInf适配，未披露各平台独立高并发成绩。",
+     "grade": "B",
+     "src": {
+      "name": "新京报",
+      "url": "https://www.bjnews.com.cn/detail/1797507071129782.html",
+      "date": "2026-12-17"
+     }
+    },
+    {
      "date": "2026-12-15",
      "text": "海光发布深算四号，288GB显存、带宽7.2TB/s，已向部分客户和伙伴送工程样片，尚不能据此确认批量出货。",
      "grade": "B",
@@ -1069,6 +1135,19 @@
    "model": "对外销售",
    "partners": "代工/HBM/设计服务未检索到官方披露;招股书细节需查原文",
    "facts": [
+    {
+     "dim": "milestone",
+     "k": "开源推理适配",
+     "v": "摩尔线程与昇腾等平台同步完成EvoInf适配，未披露各平台独立高并发成绩。",
+     "kind": "事实",
+     "grade": "B",
+     "src": {
+      "name": "新京报",
+      "url": "https://www.bjnews.com.cn/detail/1797507071129782.html",
+      "date": "2026-12-17"
+     },
+     "verified": "2026-12-18"
+    },
     {
      "dim": "shipment",
      "k": "单集群交付",
@@ -1421,6 +1500,16 @@
    ],
    "news90": [
     {
+     "date": "2026-12-17",
+     "text": "摩尔线程与昇腾等平台同步完成EvoInf适配，未披露各平台独立高并发成绩。",
+     "grade": "B",
+     "src": {
+      "name": "新京报",
+      "url": "https://www.bjnews.com.cn/detail/1797507071129782.html",
+      "date": "2026-12-17"
+     }
+    },
+    {
      "date": "2026-12-06",
      "text": "据每日经济新闻转述公告，摩尔线程MTT S5000在一个集群交付2万卡并全部上架点亮。尚无持续训练利用率。",
      "grade": "B",
@@ -1492,6 +1581,19 @@
    "model": "对外销售",
    "partners": "工艺称“全国产7nm”,代工厂未获官方点名(中芯国际为第三方页面说法,C级);HBM称依赖进口,招股书称HBM/EDA/IP存在外部依赖(B)",
    "facts": [
+    {
+     "dim": "milestone",
+     "k": "开源推理适配",
+     "v": "沐曦与昇腾等平台同步完成EvoInf适配，未披露各平台独立高并发成绩。",
+     "kind": "事实",
+     "grade": "B",
+     "src": {
+      "name": "新京报",
+      "url": "https://www.bjnews.com.cn/detail/1797507071129782.html",
+      "date": "2026-12-17"
+     },
+     "verified": "2026-12-18"
+    },
     {
      "dim": "product",
      "k": "曦云C700",
@@ -1807,6 +1909,16 @@
     }
    ],
    "news90": [
+    {
+     "date": "2026-12-17",
+     "text": "沐曦与昇腾等平台同步完成EvoInf适配，未披露各平台独立高并发成绩。",
+     "grade": "B",
+     "src": {
+      "name": "新京报",
+      "url": "https://www.bjnews.com.cn/detail/1797507071129782.html",
+      "date": "2026-12-17"
+     }
+    },
     {
      "date": "2026-11-16",
      "text": "沐曦称曦云C700核心设计和功能验证大部分完成，正做性能调优，未确认量产。",
@@ -4535,6 +4647,32 @@
    "partners": "代工/先进封装:台积电(未在本次检索中获得一手来源);HBM供应商:未披露(本次检索未取得一手来源)",
    "facts": [
     {
+     "dim": "supply",
+     "k": "对华出口监督",
+     "v": "美国参院银行委员会拟听取英伟达董事长和总法律顾问等人证词。尚不能据此判定芯片供货变化。",
+     "kind": "事实",
+     "grade": "B",
+     "src": {
+      "name": "路透社",
+      "url": "https://www.reuters.com/business/us-senate-panel-seek-testimony-nvidia-board-chair-directors-aide-says-2026-12-17/",
+      "date": "2026-12-17"
+     },
+     "verified": "2026-12-18"
+    },
+    {
+     "dim": "milestone",
+     "k": "B300托管交付",
+     "v": "IREN披露加拿大首个托管集群已交付客户，采用B300，数量未披露。",
+     "kind": "事实",
+     "grade": "A",
+     "src": {
+      "name": "IREN",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423402/0/en/iren-brings-first-managed-services-capacity-online-at-mackenzie-delivering-its-first-managed-kubernetes-deployment.html",
+      "date": "2026-12-17"
+     },
+     "verified": "2026-12-18"
+    },
+    {
      "dim": "invest",
      "k": "FY27第三季",
      "v": "英伟达季度营收1158亿美元，同比增长103%，数据中心1076亿美元，增长110%。下季指引未计中国数据中心计算收入。",
@@ -4808,6 +4946,26 @@
     }
    ],
    "news90": [
+    {
+     "date": "2026-12-17",
+     "text": "美国参院银行委员会拟听取英伟达董事长和总法律顾问等人证词。尚不能据此判定芯片供货变化。",
+     "grade": "B",
+     "src": {
+      "name": "路透社",
+      "url": "https://www.reuters.com/business/us-senate-panel-seek-testimony-nvidia-board-chair-directors-aide-says-2026-12-17/",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "text": "IREN披露加拿大首个托管集群已交付客户，采用B300，数量未披露。",
+     "grade": "A",
+     "src": {
+      "name": "IREN",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423402/0/en/iren-brings-first-managed-services-capacity-online-at-mackenzie-delivering-its-first-managed-kubernetes-deployment.html",
+      "date": "2026-12-17"
+     }
+    },
     {
      "date": "2026-12-15",
      "text": "据路透社，英伟达暂停部分对华交付，涉及L20、RTX PRO 5000和6000D，取消5500原定12月小批量交付。未见全面禁售公告。",
