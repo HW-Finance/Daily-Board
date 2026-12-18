@@ -1,9 +1,9 @@
 {
- "asOf": "2026-12-17",
- "updatedAt": "2026-12-18 07:07",
+ "asOf": "2026-12-18",
+ "updatedAt": "2026-12-19 07:08",
  "card": {
   "name": "AI 芯片自研追踪",
-  "judgment": "国产卡共用推理工具，集群效率决定替代空间",
+  "judgment": "海外扩容受限，昇腾承接取决于适配和交付",
   "keyNumbers": [
    {
     "label": "国内加速卡份额 昇腾",
@@ -24,6 +24,28 @@
  },
  "summary": {
   "changes": [
+   {
+    "text": "美国将Megaspeed印尼公司等五家东南亚企业列入实体清单，对受管制物项实施许可审查。未披露受影响的英伟达卡数。",
+    "grade": "A",
+    "srcs": [
+     {
+      "name": "美国商务部工业与安全局",
+      "url": "https://public-inspection.federalregister.gov/2026-26009.pdf",
+      "date": "2026-12-18"
+     }
+    ]
+   },
+   {
+    "text": "Digi Power X已签订五年推理服务合同，计划采用Vera Rubin NVL72，目标2027年6月启用。未披露已交付卡数。",
+    "grade": "A",
+    "srcs": [
+     {
+      "name": "Digi Power X公告",
+      "url": "https://www.newswire.com/newsroom/en/computers-technology-and-internet/digi-power-x-announces-171.6-million-five-year-ai-compute-contract-with-1555491",
+      "date": "2026-12-18"
+     }
+    ]
+   },
    {
     "text": "EvoInf完成昇腾、沐曦、海光、摩尔线程适配。GLM-5.3-Flash单并发实测提速2.2至4.2倍，未提供跨平台排名。",
     "grade": "B",
@@ -58,13 +80,18 @@
     ]
    },
    {
-    "text": "据路透社，SpaceX与博通拟合作开发AI芯片，生产时间未定。项目不计入特斯拉出货。",
+    "text": "路透社称SpaceX与博通拟合作开发AI芯片。马斯克否认报道，未指明争议细节。项目未获证实，不计入特斯拉路线或出货。",
     "grade": "B",
     "srcs": [
      {
       "name": "路透社",
       "url": "https://www.reuters.com/business/media-telecom/spacex-developing-in-house-ai-chip-with-broadcom-sources-say-2026-12-16/",
       "date": "2026-12-16"
+     },
+     {
+      "name": "Stock Analysis",
+      "url": "https://stockanalysis.com/news/musk-denies-spacex-broadcom-chip-report/",
+      "date": "2026-12-17"
      }
     ]
    },
@@ -170,6 +197,11 @@
   ],
   "judgments": [
    {
+    "text": "推断：受限客户的新增机位比在用算力更早受到影响。",
+    "basis": "许可要求直接约束补充设备，未要求现有集群统一停机。",
+    "confidence": "中"
+   },
+   {
     "text": "推断：国产平台共享工具后，客户更容易横向比较，但单路测试不能决定采购份额。",
     "basis": "四个平台同步适配，发布方只披露单并发提速区间。",
     "confidence": "中"
@@ -185,8 +217,13 @@
     "confidence": "中"
    }
   ],
-  "ai": "1. 昇腾、沐曦、海光和摩尔线程共享推理优化工具，客户验证新平台的工作量可能减少。我司需在同一模型、相同精度和时延要求下，比较高并发任务每万元的产出。\n2. 模型厂若因远程算力受限而调整训练计划，迁移还取决于大规模集群稳定性。单路推理提速无法证明分布式训练能如期完成。",
+  "ai": "1. 美国将五家东南亚企业列入实体清单。对需要扩容的客户，我司昇腾实际可争取的窗口，是现有租约结束前能完成适配并具备交付条件的时间。\n2. Digi Power X以五年推理合同安排下一代设备采购，服务仍待启动。比较英伟达与我司的可用供给时，需分别统计已签合同、已交硬件和可供客户使用的机位。",
   "signals": [
+   {
+    "what": "Vera Rubin推理项目实际开服",
+    "when": "2027年6月（运营商目标）",
+    "why": "核实下一代系统交付与开始收费的时间差。"
+   },
    {
     "what": "四个平台同负载并发测试",
     "when": "未官宣",
@@ -311,7 +348,8 @@
   "C 级传闻只出现在厂商档案备注中，不进入对比矩阵。",
   "同一字段有冲突说法时并列展示（如昆仑芯百度持股57.67%与59.45%、燧原S60出货16万与7万、MI455X带宽23.3与19.6TB/s），不作裁定。",
   "IDC 份额数据取自媒体转引，未取得IDC原报告；研发人员趋势图因多数厂商公开数据不足两个年度口径，暂未绘制。",
-  "12月17日新增适配、B300交付及出口监督信息。未核实其他厂商有可替换原值的同口径增量。国内出货份额和年度研发图表沿用原统计期间。"
+  "12月17日新增适配、B300交付及出口监督信息。未核实其他厂商有可替换原值的同口径增量。国内出货份额和年度研发图表沿用原统计期间。",
+  "12月18日新增东南亚企业供货限制与Rubin客户计划，未核实受影响卡数、H200恢复发运或其他厂商同口径出货更新。份额和研发图表沿用原统计期。"
  ],
  "vendors": [
   {
@@ -4648,6 +4686,32 @@
    "facts": [
     {
      "dim": "supply",
+     "k": "东南亚客户供货条件",
+     "v": "美国将Megaspeed印尼公司等五家东南亚企业列入实体清单，对受管制物项实施许可审查。未披露受影响的英伟达卡数。",
+     "kind": "事实",
+     "grade": "A",
+     "src": {
+      "name": "美国商务部工业与安全局",
+      "url": "https://public-inspection.federalregister.gov/2026-26009.pdf",
+      "date": "2026-12-18"
+     },
+     "verified": "2026-12-19"
+    },
+    {
+     "dim": "milestone",
+     "k": "Rubin推理项目",
+     "v": "Digi Power X已签订五年推理服务合同，计划采用Vera Rubin NVL72，目标2027年6月启用。未披露已交付卡数。",
+     "kind": "事实",
+     "grade": "A",
+     "src": {
+      "name": "Digi Power X公告",
+      "url": "https://www.newswire.com/newsroom/en/computers-technology-and-internet/digi-power-x-announces-171.6-million-five-year-ai-compute-contract-with-1555491",
+      "date": "2026-12-18"
+     },
+     "verified": "2026-12-19"
+    },
+    {
+     "dim": "supply",
      "k": "对华出口监督",
      "v": "美国参院银行委员会拟听取英伟达董事长和总法律顾问等人证词。尚不能据此判定芯片供货变化。",
      "kind": "事实",
@@ -4946,6 +5010,26 @@
     }
    ],
    "news90": [
+    {
+     "date": "2026-12-18",
+     "text": "美国将Megaspeed印尼公司等五家东南亚企业列入实体清单，对受管制物项实施许可审查。未披露受影响的英伟达卡数。",
+     "grade": "A",
+     "src": {
+      "name": "美国商务部工业与安全局",
+      "url": "https://public-inspection.federalregister.gov/2026-26009.pdf",
+      "date": "2026-12-18"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Digi Power X已签订五年推理服务合同，计划采用Vera Rubin NVL72，目标2027年6月启用。未披露已交付卡数。",
+     "grade": "A",
+     "src": {
+      "name": "Digi Power X公告",
+      "url": "https://www.newswire.com/newsroom/en/computers-technology-and-internet/digi-power-x-announces-171.6-million-five-year-ai-compute-contract-with-1555491",
+      "date": "2026-12-18"
+     }
+    },
     {
      "date": "2026-12-17",
      "text": "美国参院银行委员会拟听取英伟达董事长和总法律顾问等人证词。尚不能据此判定芯片供货变化。",
