@@ -1,9 +1,9 @@
 {
- "asOf": "2026-12-18",
- "updatedAt": "2026-12-19 07:08",
+ "asOf": "2026-12-19",
+ "updatedAt": "2026-12-20 07:08",
  "card": {
   "name": "AI 芯片自研追踪",
-  "judgment": "海外扩容受限，昇腾承接取决于适配和交付",
+  "judgment": "特斯拉加大试制投入，量产节奏尚未改写",
   "keyNumbers": [
    {
     "label": "国内加速卡份额 昇腾",
@@ -24,6 +24,22 @@
  },
  "summary": {
   "changes": [
+   {
+    "text": "特斯拉得州研发试制项目预计投资80亿美元，州政府宣布补助4000万美元。此前估算约30亿美元，项目范围或有差异。",
+    "grade": "B",
+    "srcs": [
+     {
+      "name": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/semiconductors/teslas-r-and-d-terafab-chip-fab-cost-jumps-167-percent-to-usd8-billion-in-under-eight-months-massive-2-million-square-foot-fab-is-larger-than-americas-largest-chip-research-complex",
+      "date": "2026-12-19"
+     },
+     {
+      "name": "美国得州州长办公室",
+      "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-tesla",
+      "date": "2026-12-18"
+     }
+    ]
+   },
    {
     "text": "美国将Megaspeed印尼公司等五家东南亚企业列入实体清单，对受管制物项实施许可审查。未披露受影响的英伟达卡数。",
     "grade": "A",
@@ -197,6 +213,11 @@
   ],
   "judgments": [
    {
+    "text": "推断：研发试制投入增加，暂不足以判断特斯拉会提前减少外部代工。",
+    "basis": "得州公告指向研发与试制设施，未披露批量生产良率或新的量产时间。",
+    "confidence": "中"
+   },
+   {
     "text": "推断：受限客户的新增机位比在用算力更早受到影响。",
     "basis": "许可要求直接约束补充设备，未要求现有集群统一停机。",
     "confidence": "中"
@@ -217,8 +238,13 @@
     "confidence": "中"
    }
   ],
-  "ai": "1. 美国将五家东南亚企业列入实体清单。对需要扩容的客户，我司昇腾实际可争取的窗口，是现有租约结束前能完成适配并具备交付条件的时间。\n2. Digi Power X以五年推理合同安排下一代设备采购，服务仍待启动。比较英伟达与我司的可用供给时，需分别统计已签合同、已交硬件和可供客户使用的机位。",
+  "ai": "1. 特斯拉试制项目的州政府补助相当于预计投资额的0.5%。试制能否降低量产成本，取决于新工艺可否复制到量产线，以及良率爬升期间有多少合格芯片分摊固定投入。\n2. 我司评估车载芯片竞争时，可先看试制样片能否通过车规验证，再看量产良率和装车规模。项目投资额上升不代表外部代工需求已经下降。",
   "signals": [
+   {
+    "what": "特斯拉奥斯汀试制线设备调试",
+    "when": "2027年上半年（原计划）",
+    "why": "核对设备到位与可用样片之间的时间差。"
+   },
    {
     "what": "Vera Rubin推理项目实际开服",
     "when": "2027年6月（运营商目标）",
@@ -349,7 +375,8 @@
   "同一字段有冲突说法时并列展示（如昆仑芯百度持股57.67%与59.45%、燧原S60出货16万与7万、MI455X带宽23.3与19.6TB/s），不作裁定。",
   "IDC 份额数据取自媒体转引，未取得IDC原报告；研发人员趋势图因多数厂商公开数据不足两个年度口径，暂未绘制。",
   "12月17日新增适配、B300交付及出口监督信息。未核实其他厂商有可替换原值的同口径增量。国内出货份额和年度研发图表沿用原统计期间。",
-  "12月18日新增东南亚企业供货限制与Rubin客户计划，未核实受影响卡数、H200恢复发运或其他厂商同口径出货更新。份额和研发图表沿用原统计期。"
+  "12月18日新增东南亚企业供货限制与Rubin客户计划，未核实受影响卡数、H200恢复发运或其他厂商同口径出货更新。份额和研发图表沿用原统计期。",
+  "12月19日对比得州12月18日公告及次日媒体报道，补录试制项目投资。未核实预算变动是否来自同一建设范围，不调整量产规划、出货份额或研发费用图表。"
  ],
  "vendors": [
   {
@@ -7188,6 +7215,19 @@
    "facts": [
     {
      "dim": "invest",
+     "k": "得州试制设施补助",
+     "v": "得州宣布给予特斯拉奥斯汀半导体研发及试制设施4000万美元补助，预计项目投资80亿美元。该金额为规划投资。",
+     "kind": "事实",
+     "grade": "A",
+     "src": {
+      "name": "美国得州州长办公室",
+      "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-tesla",
+      "date": "2026-12-18"
+     },
+     "verified": "2026-12-20"
+    },
+    {
+     "dim": "invest",
      "k": "Terafab",
      "v": "Q3 2026业绩会:奥斯汀研究型晶圆厂2027H1调试设备,试制芯片约5-6月,量产芯片目标约2028Q3",
      "kind": "事实",
@@ -7415,6 +7455,26 @@
     }
    ],
    "news90": [
+    {
+     "date": "2026-12-19",
+     "text": "据报道，试制设施最新投资预计80亿美元，早前估计约30亿美元。建设范围与试制产能是否改变尚未披露。",
+     "grade": "B",
+     "src": {
+      "name": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/semiconductors/teslas-r-and-d-terafab-chip-fab-cost-jumps-167-percent-to-usd8-billion-in-under-eight-months-massive-2-million-square-foot-fab-is-larger-than-americas-largest-chip-research-complex",
+      "date": "2026-12-19"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "得州宣布给予特斯拉奥斯汀半导体研发及试制设施4000万美元补助，预计项目投资80亿美元。该金额为规划投资。",
+     "grade": "A",
+     "src": {
+      "name": "美国得州州长办公室",
+      "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-tesla",
+      "date": "2026-12-18"
+     }
+    },
     {
      "date": "2026-12-03",
      "text": "据路透社转述The Information，特斯拉AI4.5项目可能取消。未经公司确认，不据此调整量产判断。",
